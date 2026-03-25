@@ -1,0 +1,90 @@
+{
+  "page": "pertemuan_9_mobile_web_lanjutan",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 9: Teknologi Mobile Web dan Aplikasi Lanjutan (PWA)",
+        "tagline": "PWA bukan teknologi baru — ini cara web menjadi setara native tanpa kehilangan keunggulannya.",
+        "deskripsi": "Mendalami fitur Progressive Web Apps, integrasi Web API sensor perangkat, dan strategi caching canggih.\nPWA adalah fondasi proyek UAS — memahaminya sekarang berarti UAS menjadi lebih mudah.",
+        "cta": [
+          { "text": "Eksplorasi PWA", "link": "#pwa-features", "icon": "code" },
+          { "text": "Latihan Web API", "link": "#api-task", "icon": "check" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Tiga Pilar PWA yang Harus Dikuasai",
+      "content": [
+        {
+          "nama": "Installable via Web Manifest",
+          "isi": "File manifest.json memberi tahu browser metadata aplikasi: nama, ikon, warna tema, dan mode tampilan. Dengan ini, pengguna bisa 'install' PWA ke home screen seperti app native — tanpa App Store.",
+          "icon": "home/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Offline via Service Worker",
+          "isi": "JavaScript yang berjalan di background thread terpisah. Ia mencegat semua network request dan memutuskan: ambil dari cache atau dari network? Inilah kekuatan Offline-First.",
+          "icon": "lock/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Push Notification",
+          "isi": "Service Worker bisa menerima push message dari server bahkan saat browser tertutup. Ini kemampuan yang sebelumnya eksklusif untuk native app — kini tersedia di web.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "manifest.json — Fondasi PWA yang Installable",
+      "lang": "json",
+      "colorPreset": "dracula",
+      "lineNumbers": true,
+      "code": "{\n  \"name\": \"Smart Task & Sync\",\n  \"short_name\": \"TaskSync\",\n  \"description\": \"Aplikasi manajemen tugas dengan sinkronisasi offline\",\n  \"start_url\": \"/\",\n  \"display\": \"standalone\",\n  \"orientation\": \"portrait\",\n  \"theme_color\": \"#2563eb\",\n  \"background_color\": \"#f8fafc\",\n  \"icons\": [\n    {\n      \"src\": \"/icons/icon-192.png\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/png\",\n      \"purpose\": \"maskable any\"\n    },\n    {\n      \"src\": \"/icons/icon-512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\"\n    }\n  ],\n  \"screenshots\": [\n    { \"src\": \"/screenshots/mobile.png\", \"sizes\": \"390x844\", \"form_factor\": \"narrow\" }\n  ]\n}"
+    },
+
+    {
+      "section": "code",
+      "caption": "Service Worker — Strategi Cache-First",
+      "lang": "js",
+      "colorPreset": "nord",
+      "lineNumbers": true,
+      "code": "// service-worker.js — File terpisah, berjalan di background thread\nconst CACHE_NAME = 'task-sync-v1';\nconst ASSETS_TO_CACHE = [\n  '/',\n  '/index.html',\n  '/style.css',\n  '/app.js',\n  '/manifest.json'\n];\n\n// INSTALL: Cache semua aset saat SW pertama terpasang\nself.addEventListener('install', event => {\n  event.waitUntil(\n    caches.open(CACHE_NAME)\n      .then(cache => cache.addAll(ASSETS_TO_CACHE))\n  );\n});\n\n// FETCH: Strategi Cache-First (cocok untuk aset statis)\nself.addEventListener('fetch', event => {\n  event.respondWith(\n    caches.match(event.request)\n      .then(cached => {\n        if (cached) return cached;          // Ada di cache? Langsung serve\n        return fetch(event.request)         // Tidak ada? Ambil dari network\n          .then(response => {\n            const clone = response.clone();\n            caches.open(CACHE_NAME)         // Simpan ke cache untuk berikutnya\n              .then(cache => cache.put(event.request, clone));\n            return response;\n          })\n          .catch(() => caches.match('/offline.html')); // Jika offline\n      })\n  );\n});"
+    },
+
+    {
+      "section": "table",
+      "caption": "Strategi Caching Service Worker",
+      "content": [
+        { "Strategi": "Cache First", "Cara Kerja": "Cek cache → Jika ada, serve. Jika tidak, fetch network", "Cocok Untuk": "Aset statis: CSS, JS, gambar, font" },
+        { "Strategi": "Network First", "Cara Kerja": "Fetch network → Jika gagal, fallback ke cache", "Cocok Untuk": "Data yang sering berubah: API response, news feed" },
+        { "Strategi": "Stale-While-Revalidate", "Cara Kerja": "Serve dari cache segera + fetch network di background untuk update cache", "Cocok Untuk": "Konten yang butuh fresh tapi kecepatan penting" },
+        { "Strategi": "Cache Only", "Cara Kerja": "Hanya serve dari cache, tidak pernah ke network", "Cocok Untuk": "Aset yang tidak berubah sama sekali" }
+      ]
+    },
+
+    {
+      "section": "progress",
+      "caption": "Kesiapan Implementasi PWA",
+      "content": [
+        { "label": "Mampu buat manifest.json yang valid dan lengkap", "percent": 100, "value": "Fondasi UAS" },
+        { "label": "Mampu implementasikan Service Worker Cache-First", "percent": 85, "value": "Core Offline" },
+        { "label": "Bobot Penilaian Sesi 9", "percent": 5, "value": "5%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul08", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul10", "icon": "next" }
+      ]
+    }
+  ]
+}

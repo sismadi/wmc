@@ -1,0 +1,109 @@
+{
+  "page": "pertemuan_2_teori_operasi_wireless_mobile",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 2: Teori dan Operasi Komputasi Bergerak",
+        "tagline": "Memahami mobilitas bukan hanya soal berpindah tempat — ini tentang mempertahankan kontinuitas layanan.",
+        "deskripsi": "Mendalami mekanisme penggerak ekosistem mobile: dari mobilitas perangkat hingga arsitektur jaringan nirkabel dan isu operasionalnya.\nHandover yang mulus dan location management yang efisien adalah yang membuat telepon Anda tidak putus saat naik kereta.",
+        "cta": [
+          { "text": "Lihat Silabus", "link": "#silabus", "icon": "book" },
+          { "text": "Latihan Soal", "link": "#latihan", "icon": "code" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Tiga Dimensi Mobilitas yang Harus Dibedakan",
+      "content": [
+        {
+          "nama": "Device Mobility",
+          "isi": "Perangkat berpindah lokasi fisik tetapi tetap terhubung — contoh: laptop yang roaming dari Wi-Fi kantor ke Wi-Fi rumah tanpa disconnect.",
+          "icon": "home/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "User Mobility",
+          "isi": "Pengguna mengakses layanan yang sama dari perangkat atau lokasi berbeda — contoh: membuka email yang sama dari HP, laptop, dan tablet dengan akun yang satu.",
+          "icon": "user/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Service Mobility",
+          "isi": "Layanan yang 'mengikuti' pengguna ke mana pun ia berada — contoh: panggilan telepon yang seamlessly dialihkan dari jaringan 4G ke Wi-Fi tanpa pengguna tahu.",
+          "icon": "setting/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "Dua Mekanisme Operasional Kritis",
+      "content": [
+        {
+          "nama": "Handover/Handoff — Sumber Kontinuitas",
+          "isi": "Pengalihan koneksi aktif dari satu Base Station ke BTS lain saat perangkat bergerak. Tanpa handover yang mulus, setiap perpindahan sel = panggilan putus. Ada dua jenis: Hard Handoff (putus dulu, sambung kemudian) dan Soft Handoff (sambung dulu, baru putus).",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Location Management — Sumber Efisiensi",
+          "isi": "Sistem yang melacak posisi perangkat agar jaringan tahu ke BTS mana harus mengirim data/panggilan. Dua fase: Registration (perangkat mendaftarkan lokasi) dan Paging (jaringan mencari perangkat untuk panggilan masuk).",
+          "icon": "search/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Arsitektur Jaringan Mobile — Tiga Lapisan",
+      "content": [
+        { "Komponen": "Mobile Terminal", "Fungsi": "Perangkat akhir pengguna (Smartphone/Tablet/Wearable)", "Contoh": "iPhone, Samsung Galaxy, Apple Watch" },
+        { "Komponen": "Base Station (BTS/eNodeB)", "Fungsi": "Titik akses pertama perangkat ke jaringan — menangani transmisi radio", "Contoh": "Tower seluler di pinggir jalan" },
+        { "Komponen": "Core Network", "Fungsi": "Manajemen autentikasi, routing data, billing, dan koneksi internet", "Contoh": "Data center operator (Telkomsel, XL, Indosat)" }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Tantangan Sistem Mobile yang Harus Diatasi Insinyur",
+      "content": [
+        { "Tantangan": "Bandwidth Terbatas", "Penyebab": "Spektrum frekuensi adalah sumber daya terbatas yang harus dibagi banyak pengguna", "Solusi Teknis": "Teknik multiplexing: TDMA, CDMA, OFDMA" },
+        { "Tantangan": "Sumber Daya Baterai", "Penyebab": "Transmisi radio adalah aktivitas paling boros energi di perangkat mobile", "Solusi Teknis": "Doze Mode, adaptive transmission power" },
+        { "Tantangan": "Keamanan Jaringan Terbuka", "Penyebab": "Sinyal nirkabel dapat disadap siapa saja yang memiliki antena", "Solusi Teknis": "Enkripsi WPA3, TLS, certificate pinning" },
+        { "Tantangan": "Variasi Kualitas Sinyal", "Penyebab": "Halangan fisik, interferensi, jarak dari BTS", "Solusi Teknis": "MIMO antennas, beamforming, carrier aggregation" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Simulasi: Handover dalam Pseudocode",
+      "lang": "js",
+      "colorPreset": "dracula",
+      "lineNumbers": true,
+      "code": "// Memahami mekanisme Handover — mengapa telepon tidak putus saat bergerak\n\nclass MobileDevice {\n  constructor() {\n    this.currentBTS = 'BTS_Jakarta_Selatan';\n    this.signalStrength = -70; // dBm — makin negatif makin lemah\n    this.activeCall = true;\n  }\n\n  monitorSignal() {\n    // OS terus memantau kualitas sinyal dari BTS sekitar\n    setInterval(() => {\n      this.signalStrength -= 5; // Simulasi: makin jauh dari BTS\n\n      if (this.signalStrength < -90) { // Threshold handover\n        this.triggerHandover();\n      }\n    }, 1000);\n  }\n\n  triggerHandover() {\n    const nearbyBTS = this.scanNearbyBTS();\n    const bestBTS = nearbyBTS.sort((a,b) => b.signal - a.signal)[0];\n\n    console.log(`[Handover] Sinyal lemah di ${this.currentBTS} (${this.signalStrength} dBm)`);\n    console.log(`[Handover] Beralih ke ${bestBTS.id} (${bestBTS.signal} dBm)`);\n\n    // SOFT HANDOFF: Sambung ke BTS baru SEBELUM putus dari yang lama\n    // Keduanya aktif sebentar → tidak ada jeda → ideal untuk voice call\n    this.connectToBTS(bestBTS.id);   // Sambung baru\n    this.disconnectBTS(this.currentBTS); // Putus lama\n    this.currentBTS = bestBTS.id;\n\n    // HARD HANDOFF: Putus dulu, baru sambung (lebih sederhana, ada jeda kecil)\n    // Digunakan di jaringan yang berbeda frekuensi\n  }\n}"
+    },
+    {
+      "section": "progress",
+      "caption": "Karakteristik & Tantangan Sistem",
+      "content": [
+        { "label": "Bandwidth: selalu terbatas, harus dioptimalkan", "percent": 60, "value": "Tantangan Utama" },
+        { "label": "Sumber Daya: baterai dan CPU adalah premium di mobile", "percent": 40, "value": "Constraint Desain" },
+        { "label": "Bobot Penilaian Sesi 2", "percent": 5, "value": "5%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul01", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul03", "icon": "next" }
+      ]
+    }
+  ]
+}

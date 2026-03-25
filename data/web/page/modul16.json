@@ -1,0 +1,115 @@
+{
+  "page": "uas_proyek_smart_mobile_task_sync",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "UAS: Proyek 'Smart Mobile Task & Sync'",
+        "tagline": "Ini bukan ujian teori — ini ujian apakah Anda bisa membangun aplikasi yang berjalan di dunia nyata.",
+        "deskripsi": "Proyek pengembangan PWA yang mengintegrasikan semua konsep semester ini: arsitektur offline-first, penyimpanan lokal persisten, sinkronisasi data, dan mobile UX.\nAplikasi yang berhasil adalah yang bisa diinstall, berjalan tanpa internet, dan data tidak hilang.",
+        "cta": [
+          { "text": "Kirim Repository", "link": "#submit-github", "icon": "code" },
+          { "text": "Panduan Lighthouse", "link": "#lighthouse-tutorial", "icon": "info" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Apa yang Membedakan Proyek Biasa dari Proyek Luar Biasa?",
+      "content": [
+        {
+          "nama": "Offline yang Benar-Benar Bekerja",
+          "isi": "Bukan sekedar 'tidak crash' saat offline — tapi semua fitur utama (tambah, lihat, edit, hapus task) tetap berjalan penuh. Data tersimpan lokal, perubahan terantri, dan sync saat online.",
+          "icon": "lock/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "UX yang Transparan",
+          "isi": "Pengguna selalu tahu status: badge 'offline' saat tidak ada koneksi, skeleton saat loading, toast saat sync berhasil, indikator 'menunggu sync' di item yang belum terkirim.",
+          "icon": "user/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Installable yang Meyakinkan",
+          "isi": "Lighthouse PWA score ≥ 80. Bisa di-install di Android Chrome. Berjalan dalam standalone mode (tanpa browser bar). Ikon tampil di home screen. Ini yang membedakan PWA dari web biasa.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Arsitektur Lengkap Proyek — Struktur File",
+      "lang": "bash",
+      "colorPreset": "dracula",
+      "lineNumbers": false,
+      "code": "# Struktur folder proyek Smart Task & Sync\ntask-sync-pwa/\n├── index.html           # SPA entry point\n├── manifest.json        # PWA Manifest (WAJIB)\n├── service-worker.js    # Service Worker (WAJIB)\n├── style.css            # Mobile-first CSS\n├── app.js               # Logic utama (state, CRUD, sync)\n├── db.js                # LocalStorage/IndexedDB abstraction\n├── sync.js              # Sync Queue management\n└── icons/\n    ├── icon-192.png     # PWA icon (WAJIB)\n    └── icon-512.png     # PWA splash (WAJIB)\n\n# Alur data:\n# User Action → app.js → db.js (lokal) → sync.js (queue)\n#                                              ↓\n# [Online]  ← window.addEventListener('online') → processSyncQueue()\n# [Offline] → data tetap tersimpan lokal, queue terakumulasi"
+    },
+
+    {
+      "section": "code",
+      "caption": "Registrasi Service Worker — Wajib di index.html",
+      "lang": "js",
+      "colorPreset": "nord",
+      "lineNumbers": true,
+      "code": "// Ditempatkan di <script> bagian bawah index.html atau app.js\n\n// Registrasi Service Worker\nif ('serviceWorker' in navigator) {\n  window.addEventListener('load', async () => {\n    try {\n      const reg = await navigator.serviceWorker.register('/service-worker.js');\n      console.log('[SW] Terdaftar:', reg.scope);\n    } catch (err) {\n      console.error('[SW] Registrasi gagal:', err);\n    }\n  });\n}\n\n// ===== ONLINE/OFFLINE DETECTION =====\nconst statusBar = document.getElementById('statusBar');\n\nfunction updateStatus(isOnline) {\n  if (isOnline) {\n    statusBar.textContent = '✓ Tersambung — menyinkronkan data...';\n    statusBar.className = 'status-bar reconnected';\n    setTimeout(() => statusBar.classList.remove('reconnected'), 3000);\n    processSyncQueue(); // Proses semua yang tertunda\n  } else {\n    statusBar.textContent = '⚠ Offline — data tersimpan lokal';\n    statusBar.className = 'status-bar offline';\n  }\n}\n\nwindow.addEventListener('online',  () => updateStatus(true));\nwindow.addEventListener('offline', () => updateStatus(false));\n\n// Cek status saat halaman pertama dibuka\nupdateStatus(navigator.onLine);"
+    },
+
+    {
+      "section": "table",
+      "caption": "Rubrik Penilaian Proyek UAS",
+      "content": [
+        { "Komponen": "PWA Fungsionalitas & Offline", "Bobot": "30%", "Deskripsi": "manifest.json valid, Service Worker berjalan, cache aset statis, offline mode fungsional penuh. Lighthouse PWA ≥ 80." },
+        { "Komponen": "Manajemen Data & Sinkronisasi", "Bobot": "30%", "Deskripsi": "CRUD lengkap tersimpan di lokal storage, kolom 'synced', Sync Queue berfungsi, auto-sync saat online." },
+        { "Komponen": "Kualitas UX/UI & Responsivitas", "Bobot": "20%", "Deskripsi": "Touch target ≥ 44px, thumb zone navigation, skeleton screen, online/offline indicator, responsive mobile-first." },
+        { "Komponen": "Kode & Dokumentasi", "Bobot": "20%", "Deskripsi": "Kode modular (pisah db.js dan sync.js), komentar pada fungsi kritis, README.md menjelaskan cara run dan fitur." }
+      ]
+    },
+
+    {
+      "section": "progress",
+      "caption": "Bobot Penilaian Proyek",
+      "content": [
+        { "label": "PWA Fungsionalitas & Offline (manifest + SW + cache)", "percent": 30, "value": "30%" },
+        { "label": "Manajemen Data & Sinkronisasi (CRUD + Sync Queue)", "percent": 30, "value": "30%" },
+        { "label": "Kualitas UX/UI & Responsivitas Mobile", "percent": 20, "value": "20%" },
+        { "label": "Kualitas Kode & Dokumentasi", "percent": 20, "value": "20%" }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "Tips Terakhir untuk Proyek Maksimal",
+      "content": [
+        {
+          "nama": "Gunakan Lighthouse untuk Validasi",
+          "isi": "Chrome DevTools → Lighthouse → Generate Report. Skor PWA menunjukkan apakah aplikasi Anda memenuhi standar installable. Score < 80 berarti ada yang perlu diperbaiki.",
+          "icon": "search/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Test Offline Mode Secara Aktif",
+          "isi": "DevTools → Network → Throttling: Offline. Tambah task, edit, hapus. Semua harus berfungsi. Ganti ke Online → konfirmasi sync berjalan. Ini skenario persis yang diuji penilai.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Fungsionalitas > Estetika",
+          "isi": "60% nilai ada di PWA offline dan data sync. Aplikasi yang tampil biasa tapi offline bekerja sempurna lebih baik dari aplikasi cantik yang crash saat sinyal hilang.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul15", "icon": "prev" }
+      ]
+    }
+  ]
+}

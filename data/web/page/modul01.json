@@ -1,0 +1,119 @@
+{
+  "page": "pertemuan_1_wireless_mobile_computing",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 1: Pengenalan Wireless & Mobile Computing",
+        "tagline": "Sebelum membangun untuk mobile, pahami dulu dunia yang bergerak di baliknya.",
+        "deskripsi": "Sesi awal memberikan gambaran menyeluruh tentang rencana studi, kontrak perkuliahan, dan fondasi utama ekosistem komputasi nirkabel serta perangkat bergerak.\nIni adalah peta jalan satu semester yang menentukan bagaimana semua materi berikutnya saling terhubung.",
+        "cta": [
+          { "text": "Kontrak Kuliah", "link": "#kontrak", "icon": "lock" },
+          { "text": "Materi PDF", "link": "#download", "icon": "book" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Dua Konsep yang Sering Dikira Sama",
+      "content": [
+        {
+          "nama": "Wireless ≠ Mobile",
+          "isi": "Wireless = tanpa kabel (transmisi data). Mobile = berpindah lokasi (mobilitas pengguna). TV satelit itu wireless tapi tidak mobile. Laptop di kafe itu bisa keduanya. Perbedaan ini fundamental untuk semua materi berikutnya.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Keduanya Saling Membutuhkan",
+          "isi": "Mobile Computing tidak mungkin tanpa Wireless — perangkat yang berpindah tidak bisa terhubung via kabel. Wireless Computing memberdayakan Mobile Computing dengan infrastruktur koneksi yang bebas posisi.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Dampak pada Desain Sistem",
+          "isi": "Sistem untuk pengguna mobile harus dirancang dengan asumsi koneksi tidak stabil, sumber daya terbatas, dan lokasi berubah. Ini mengubah seluruh pendekatan arsitektur — dari database hingga UI.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "Definisi & Komponen Utama",
+      "content": [
+        {
+          "id": 1,
+          "nama": "Wireless Computing",
+          "isi": "Komputasi yang memanfaatkan teknologi transmisi data tanpa kabel fisik — menggunakan gelombang radio, inframerah, atau microwave.",
+          "icon": "code/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "id": 2,
+          "nama": "Mobile Computing",
+          "isi": "Kemampuan komputasi yang dilakukan saat pengguna sedang berpindah tempat. Tiga komponen: mobile hardware, mobile software, dan mobile communication.",
+          "icon": "user/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "id": 3,
+          "nama": "Konektivitas Real-Time",
+          "isi": "Integrasi antara perangkat mobile dengan infrastruktur jaringan nirkabel yang memungkinkan akses data kapan saja dan di mana saja.",
+          "icon": "users/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Evolusi Komputasi Mobile — Dari Generasi ke Generasi",
+      "content": [
+        { "Era": "1G (1980an)", "Teknologi": "AMPS — Analog", "Kemampuan": "Suara saja, tidak ada data digital" },
+        { "Era": "2G (1990an)", "Teknologi": "GSM/CDMA — Digital", "Kemampuan": "SMS dan data lambat (9.6 kbps)" },
+        { "Era": "3G (2000an)", "Teknologi": "UMTS/HSPA", "Kemampuan": "Internet mobile pertama (384 kbps–14 Mbps)" },
+        { "Era": "4G (2010an)", "Teknologi": "LTE/LTE-A", "Kemampuan": "Video streaming HD, VoIP (100 Mbps–1 Gbps)" },
+        { "Era": "5G (2020an+)", "Teknologi": "NR (New Radio)", "Kemampuan": "Ultra-low latency (<1ms), IoT masif, edge computing" }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Referensi Studi & Metode Pembelajaran",
+      "content": [
+        { "Kategori": "Referensi Utama 1", "Keterangan": "Stallings, W. (2017): Wireless Communications & Networks" },
+        { "Kategori": "Referensi Utama 2", "Keterangan": "Saha, D., & Mukherjee, A. (2013): Mobile Computing" },
+        { "Kategori": "Metode", "Keterangan": "Kuliah, Diskusi, dan Studi Kasus (Tatap Muka)" },
+        { "Kategori": "Estimasi Waktu", "Keterangan": "TM: 2x50 Menit | BM: 3x60 Menit" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Analogi: Perbedaan Wireless vs Mobile dalam Kode",
+      "lang": "js",
+      "colorPreset": "nord",
+      "lineNumbers": true,
+      "code": "// Memahami perbedaan Wireless vs Mobile lewat analogi sistem\n\n// ===== WIRELESS COMPUTING =====\n// Definisi: transmisi data tanpa kabel fisik\nconst wirelessExample = {\n  description: 'Smart TV streaming Netflix via Wi-Fi',\n  isWireless: true,   // ✅ Transmisi tanpa kabel\n  isMobile: false,    // ❌ TV tidak berpindah-pindah\n  constraint: 'Sinyal terbatas di radius Access Point'\n};\n\n// ===== MOBILE COMPUTING =====\n// Definisi: komputasi sambil berpindah lokasi\nconst mobileExample = {\n  description: 'Laptop dengan kabel ethernet di kereta',\n  isWireless: false,  // ❌ Pakai kabel (via adaptor)\n  isMobile: true,     // ✅ Pengguna bergerak\n  constraint: 'Kabel terbatas panjangnya, sulit dipakai bergerak'\n};\n\n// ===== KEDUANYA =====\nconst bothExample = {\n  description: 'Smartphone mengakses internet via 4G di mobil',\n  isWireless: true,   // ✅ Transmisi 4G tanpa kabel\n  isMobile: true,     // ✅ Pengguna sedang bergerak\n  constraint: 'Handover antar BTS, variasi kualitas sinyal'\n};\n\n// KESIMPULAN:\n// Wireless menjelaskan CARA transmisi (fisika)\n// Mobile menjelaskan KONTEKS penggunaan (perilaku pengguna)\n// Keduanya bisa berdiri sendiri — tapi paling powerful saat digabung"
+    },
+    {
+      "section": "progress",
+      "caption": "Indikator Keberhasilan",
+      "content": [
+        { "label": "Mampu bedakan Wireless vs Mobile Computing dengan contoh nyata", "percent": 100, "value": "Fondasi" },
+        { "label": "Memahami 3 komponen Mobile Computing (HW/SW/Comm)", "percent": 100, "value": "Wajib" },
+        { "label": "Bobot Penilaian Sesi 1", "percent": 5, "value": "5%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Lanjut", "url": "web/page/modul02", "icon": "next" }
+      ]
+    }
+  ]
+}

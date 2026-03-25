@@ -1,0 +1,116 @@
+{
+  "page": "pertemuan_14_tantangan_tren_mobile",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 14: Tantangan dan Tren Komputasi Bergerak",
+        "tagline": "5G bukan upgrade dari 4G — ini infrastruktur baru yang membuka kategori aplikasi yang sebelumnya mustahil.",
+        "deskripsi": "Membahas isu krusial keamanan, keterbatasan sumber daya, dan arah masa depan teknologi nirkabel: 5G/6G, IoT, Edge Computing, dan On-Device AI.\nSemua ini bukan tren — ini yang akan Anda bangun sebagai engineer dalam 5 tahun ke depan.",
+        "cta": [
+          { "text": "Eksplorasi 5G/6G", "link": "#future-tech", "icon": "info" },
+          { "text": "Materi Keamanan", "link": "#security", "icon": "lock" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "5G vs 4G — Bukan Soal Kecepatan Saja",
+      "content": [
+        {
+          "nama": "Kecepatan: 10–100x Lebih Cepat",
+          "isi": "4G: ~100 Mbps peak. 5G: 1–10 Gbps. Artinya: unduh film 4K dalam 3 detik, bukan 3 menit. Tapi ini bukan fitur terpenting 5G.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Latensi < 1ms — Game Changer",
+          "isi": "4G: ~30-50ms latency. 5G: <1ms. Ini yang membuka pintu: remote surgery, autonomous vehicles, dan AR/VR real-time tanpa motion sickness. Tidak mungkin dengan 4G.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Massive IoT — 1 Juta Perangkat/km²",
+          "isi": "4G tidak dirancang untuk jutaan perangkat di satu area. 5G mMTC (massive Machine-Type Communications) memungkinkan kota pintar dengan sensor di setiap lampu jalan, parkir, dan tempat sampah.",
+          "icon": "users/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Tren Teknologi dan Dampak Nyata",
+      "content": [
+        { "Teknologi": "5G & 6G", "Status": "5G: Deploying. 6G: Research (target 2030)", "Dampak": "Ultra-low latency buka kelas baru aplikasi: haptik remote, holographic calls, tactile internet" },
+        { "Teknologi": "Internet of Things (IoT)", "Status": "50 miliar perangkat connected pada 2030 (Statista)", "Dampak": "Smartphone jadi hub kendali: rumah, kendaraan, kesehatan, kota" },
+        { "Teknologi": "Edge Computing", "Status": "Berkembang pesat — didorong 5G latency requirement", "Dampak": "Proses data di tepi jaringan (dekat pengguna), bukan di cloud — kurangi latensi 10x" },
+        { "Teknologi": "On-Device AI (NPU)", "Status": "Qualcomm, Apple, Samsung sudah integrasikan NPU di flagship", "Dampak": "Inferensi ML lokal: deteksi objek, terjemahan real-time, foto enhancement tanpa kirim ke cloud" },
+        { "Teknologi": "Digital Wellbeing", "Status": "Regulasi mulai muncul (EU, India)", "Dampak": "Screen time management, notification yang bertanggung jawab — etika menjadi constraint desain" }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "3 Tantangan Keamanan yang Harus Diatasi Engineer",
+      "content": [
+        {
+          "nama": "Jaringan Publik & MITM",
+          "isi": "Wi-Fi kafe dan bandara rentan Man-in-the-Middle attack. Solusi: always enforce HTTPS (HSTS), certificate pinning untuk app kritis, dan hindari transmisi data sensitif di jaringan tidak trusted.",
+          "icon": "lock/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "WPA3 & Autentikasi Modern",
+          "isi": "WPA2 (2004) masih banyak digunakan tapi rentan KRACK attack. WPA3 (2018) menggunakan SAE (Dragonfly handshake) yang tahan brute force. Multi-Factor Authentication (MFA) wajib untuk akun kritis.",
+          "icon": "setting/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Privasi di Era Sensor Melimpah",
+          "isi": "HP modern memiliki 10+ sensor: GPS, mikrofon, kamera, akselerometer. Setiap sensor adalah potensi kebocoran data. GDPR dan UU PDP Indonesia mewajibkan transparansi penggunaan data sensor.",
+          "icon": "search/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Skenario Nyata: 5G + IoT + Edge Computing Bersama",
+      "content": [
+        { "Skenario": "Smart Manufacturing", "Teknologi": "5G (latency <1ms) + Edge (proses lokal) + IoT sensor", "Cara Kerja": "Sensor di lengan robot mengirim data ke edge server terdekat, diproses dalam <1ms untuk kontrol real-time. Cloud hanya menerima agregat harian." },
+        { "Skenario": "Remote Surgery", "Teknologi": "5G Ultra-Reliable Low Latency (URLLC) + Haptik", "Cara Kerja": "Dokter di Jakarta mengoperasikan robot bedah di Kalimantan. 5G URLLC menjamin latensi <1ms — delay lebih dari itu berbahaya secara medis." },
+        { "Skenario": "Smart City Traffic", "Teknologi": "IoT di tiap persimpangan + Edge di setiap lampu jalan", "Cara Kerja": "Kamera mendeteksi kepadatan lokal, edge node mengkalkulasi waktu hijau optimal dalam ms tanpa menunggu cloud. 10x lebih responsif dari sistem terpusat." },
+        { "Skenario": "Autonomous Vehicle", "Teknologi": "On-Device AI (NPU) + 5G V2X (Vehicle-to-Everything)", "Cara Kerja": "Deteksi objek di NPU lokal (<1ms). Koordinasi antar kendaraan via 5G V2X. Cloud hanya untuk update peta dan model AI." }
+      ]
+    },
+    {
+      "section": "code",
+      "caption": "Simulasi: Edge Computing vs Cloud Computing",
+      "lang": "js",
+      "colorPreset": "dracula",
+      "lineNumbers": true,
+      "code": "// Perbandingan latensi: Cloud vs Edge untuk use case real-time\n\n// ===== CLOUD COMPUTING (Konvensional) =====\n// Data dikirim ke data center jauh, diproses, hasil dikembalikan\nasync function analyzeImageCloud(imageData) {\n  console.time('cloud-latency');\n\n  // Perjalanan data: Perangkat → ISP → Internet → AWS us-east-1 → Kembali\n  const result = await fetch('https://api.cloudvision.com/analyze', {\n    method: 'POST',\n    body: imageData  // Kirim seluruh gambar!\n  });\n\n  console.timeEnd('cloud-latency'); // ~150-500ms (tergantung jaringan)\n  return result.json();\n}\n\n// ===== EDGE COMPUTING (Modern) =====\n// Proses di server terdekat (edge node) — kurangi jarak perjalanan data\nasync function analyzeImageEdge(imageData) {\n  console.time('edge-latency');\n\n  // Perjalanan data: Perangkat → Edge Node Terdekat (< 10km)\n  const result = await fetch('https://edge-node-jakarta.cdn.com/analyze', {\n    method: 'POST',\n    body: imageData\n  });\n\n  console.timeEnd('edge-latency'); // ~5-20ms\n  return result.json();\n}\n\n// ===== ON-DEVICE AI (Ultimate) =====\n// Tidak perlu network sama sekali — inferensi di NPU lokal\nfunction analyzeImageOnDevice(imageData) {\n  console.time('ondevice-latency');\n\n  // Model ML berjalan langsung di NPU perangkat\n  const result = localMLModel.predict(imageData);\n\n  console.timeEnd('ondevice-latency'); // < 1ms, bekerja OFFLINE\n  return result;\n  // Use case: deteksi wajah unlock HP, live filter kamera, auto-correct\n}"
+    },
+    {
+      "section": "progress",
+      "caption": "Evolusi Teknologi & Kesiapan",
+      "content": [
+        { "label": "Memahami perbedaan fundamental 5G vs 4G (bukan hanya kecepatan)", "percent": 90, "value": "Penting" },
+        { "label": "Implementasi WPA3 dan HTTPS enforcement sebagai standar minimal", "percent": 85, "value": "Keamanan" },
+        { "label": "Bobot Penilaian Sesi 14", "percent": 10, "value": "10%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul13", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul15", "icon": "next" }
+      ]
+    }
+  ]
+}

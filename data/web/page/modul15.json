@@ -1,0 +1,93 @@
+{
+  "page": "pertemuan_15_review_uas",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 15: Review Komprehensif — Persiapan UAS",
+        "tagline": "UAS menguji apakah Anda bisa membangun — bukan apakah Anda hafal teorinya.",
+        "deskripsi": "Sesi pengulasan materi pasca-UTS (Pertemuan 9–14) dengan fokus pada koneksi antar konsep yang diuji di UAS.\nProyek UAS adalah puncak dari semua yang dipelajari — Service Worker + LocalStorage/IndexedDB + Mobile UX.",
+        "cta": [
+          { "text": "Kisi-kisi UAS", "link": "#exam-outline", "icon": "book" },
+          { "text": "Forum Diskusi", "link": "#forum", "icon": "users" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Koneksi Materi P9–P14 yang Harus Dipahami",
+      "content": [
+        {
+          "nama": "PWA → Database → Sync",
+          "isi": "Service Worker meng-intercept request saat offline. IndexedDB menyimpan data lokal. Sync Queue mengantri perubahan. Saat online: Worker memproses queue. Inilah arsitektur proyek UAS Anda.",
+          "icon": "code/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "UX → Skeleton → Status",
+          "isi": "Saat data diambil: tampilkan skeleton. Saat offline: tampilkan offline indicator. Saat sync berhasil: tampilkan toast. UX yang baik adalah komunikasi transparan antara sistem dan pengguna.",
+          "icon": "user/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "5G/IoT → Relevansi Desain",
+          "isi": "Aplikasi yang Anda bangun hari ini harus siap untuk infrastruktur 5G. Offline-First adalah strategi untuk kondisi saat ini — di era 5G, sinkronisasi akan lebih real-time, tapi prinsip dasarnya tetap sama.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Checklist Kesiapan Proyek UAS",
+      "content": [
+        { "Komponen": "manifest.json", "Syarat Minimal": "name, short_name, icons (192 + 512), display: standalone, start_url, theme_color", "Status": "Verifikasi via Chrome DevTools → Application → Manifest" },
+        { "Komponen": "Service Worker", "Syarat Minimal": "Terdaftar, Cache aset statis (install event), Intercept fetch dengan strategi cache-first, Online/Offline detection", "Status": "Test via DevTools → Application → Service Workers + Offline mode" },
+        { "Komponen": "Penyimpanan Lokal", "Syarat Minimal": "IndexedDB atau LocalStorage berfungsi, data persisten setelah refresh, kolom 'synced' ada", "Status": "Verifikasi di DevTools → Application → Storage" },
+        { "Komponen": "Sync Simulation", "Syarat Minimal": "Online/Offline event listener, Sync Queue yang menyimpan operasi pending, Auto-sync saat kembali online", "Status": "Test: offline → tambah data → online → lihat console" },
+        { "Komponen": "Mobile UX", "Syarat Minimal": "Touch target ≥ 44px, Bottom navigation di thumb zone, Skeleton screen, Online/Offline indicator", "Status": "Test di Chrome DevTools Device Mode (iPhone 12 Pro)" }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Bank Soal Latihan — Tipe Analisis Kasus UAS",
+      "content": [
+        { "No": "1", "Soal": "Jelaskan perbedaan antara strategi caching Cache-First dan Network-First pada Service Worker. Kapan masing-masing digunakan?", "Clue": "Pikirkan: aset statis vs data dinamis. Contoh konkret per strategi." },
+        { "No": "2", "Soal": "Aplikasi task manager Anda digunakan di area dengan sinyal tidak stabil. Jelaskan alur data lengkap saat pengguna menambah task dalam kondisi offline hingga tersinkronkan.", "Clue": "Alur: UI → lokal storage → sync queue → online event → kirim ke server." },
+        { "No": "3", "Soal": "Dua pengguna mengedit task yang sama secara offline secara bersamaan. Metode conflict resolution mana yang paling tepat untuk aplikasi task management dan mengapa?", "Clue": "Pertimbangkan LWW vs Manual. Konteks: siapa yang lebih relevan, task milik siapa?" },
+        { "No": "4", "Soal": "Mengapa Lighthouse PWA score penting? Sebutkan 3 kriteria yang diukur Lighthouse untuk menentukan apakah sebuah web app memenuhi standar PWA.", "Clue": "Installable (manifest), Offline (SW), HTTPS, fast loading." },
+        { "No": "5", "Soal": "Rancang bottom navigation untuk aplikasi task manager dengan fitur: Dashboard, Daftar Task, Tambah Task, Profil. Jelaskan keputusan desain Anda dari perspektif Thumb Zone.", "Clue": "4 menu = Bottom Nav cocok. Tambah Task = aksi paling sering = posisi tengah?" }
+      ]
+    },
+    {
+      "section": "code",
+      "caption": "Arsitektur Lengkap Proyek UAS — Alur Data",
+      "lang": "bash",
+      "colorPreset": "nord",
+      "lineNumbers": false,
+      "code": "# ARSITEKTUR SMART TASK & SYNC — Alur Data Lengkap\n#\n# ┌─────────────────────────────────────────────────┐\n# │                  index.html                     │\n# │  (SPA — navigasi tanpa reload via JS)           │\n# └────────────────────┬────────────────────────────┘\n#                      │ import\n#          ┌───────────┼───────────────┐\n#          ↓           ↓               ↓\n#       app.js       db.js          sync.js\n#    (UI + CRUD)  (Storage Layer)  (Sync Queue)\n#          │           │               │\n#          └───────────┴───────────────┘\n#                      │\n#              manifest.json         ← PWA: installable\n#              service-worker.js     ← PWA: offline cache\n#\n# SKENARIO 1: Online Normal\n# User tambah task → app.js → db.js simpan lokal → sync.js kirim ke API\n#                                                         → UI update ✅\n#\n# SKENARIO 2: Offline\n# User tambah task → app.js → db.js simpan lokal (synced=0)\n#                          → sync.js: tambah ke queue\n#                          → UI update ✅ (optimistic)\n#                          → [menunggu koneksi]\n#\n# SKENARIO 3: Kembali Online\n# window.online event → sync.js processSyncQueue()\n#                    → kirim semua item queue ke API\n#                    → tandai synced=1 per item berhasil\n#                    → tampilkan toast 'X task berhasil disinkronkan'\n#\n# SKENARIO 4: Buka App Setelah Restart Browser\n# initApp() → Service Worker sudah cache index.html (offline ok)\n#           → db.js loadFromStorage() → render semua task lokal\n#           → cek koneksi → jika online, processSyncQueue()"
+    },
+    {
+      "section": "progress",
+      "caption": "Kesiapan Evaluasi Akhir",
+      "content": [
+        { "label": "PWA: manifest.json + Service Worker berjalan", "percent": 100, "value": "Fondasi UAS" },
+        { "label": "Data lokal + Sync Queue + online/offline handler", "percent": 90, "value": "Core Feature" },
+        { "label": "Mobile UX: touch target, thumb zone, skeleton, indicator", "percent": 85, "value": "Nilai Lebih" },
+        { "label": "Bobot Penilaian Sesi 15", "percent": 10, "value": "10%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul14", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul16", "icon": "next" }
+      ]
+    }
+  ]
+}

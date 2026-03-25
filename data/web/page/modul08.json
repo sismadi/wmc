@@ -1,0 +1,79 @@
+{
+  "page": "pertemuan_8_uts",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 8: Evaluasi Tengah Semester (UTS)",
+        "tagline": "Bukan ujian hafalan definisi — ujian kemampuan menganalisis sistem dan membuat keputusan teknis.",
+        "deskripsi": "Evaluasi formal untuk mengukur pencapaian kompetensi mahasiswa mengenai teori, konsep, dan operasi sistem dari Minggu 1 hingga 7.\nSoal dirancang untuk menguji pemahaman mendalam dan kemampuan analisis kasus.",
+        "cta": [
+          { "text": "Mulai Ujian", "link": "#start-exam", "icon": "lock" },
+          { "text": "Panduan Teknis", "link": "#guidelines", "icon": "info" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Strategi Menjawab Soal UTS",
+      "content": [
+        {
+          "nama": "Soal Analisis Kasus",
+          "isi": "Identifikasi teknologi yang relevan, jelaskan mekanismenya, dan berikan justifikasi pilihan. Contoh: 'Jaringan mana yang tepat untuk sistem sensor kebakaran gedung?' → WPAN/Zigbee, alasan: range cukup, konsumsi daya rendah, mesh topology.",
+          "icon": "search/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Soal Komparasi",
+          "isi": "Gunakan dimensi yang tepat: performa, biaya, skalabilitas, keamanan. Hindari jawaban subjektif seperti 'lebih bagus'. Gunakan data kuantitatif jika memungkinkan (frekuensi, radius, kecepatan).",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Soal Arsitektur",
+          "isi": "Gambarkan diagram jika diminta. Jelaskan lapisan dari bawah ke atas. Untuk OS mobile: Kernel → Libraries → Framework → Apps. Setiap lapisan dan tanggung jawabnya harus jelas.",
+          "icon": "code/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Ruang Lingkup & Komposisi Materi Ujian",
+      "content": [
+        { "Pokok Bahasan": "Infrastruktur & Jaringan", "Bobot": "35%", "Topik": "Wireless vs Mobile, mobilitas (Device/User/Service), WPAN/WLAN/WMAN/WWAN, standar IEEE, Handover, Location Management" },
+        { "Pokok Bahasan": "OS & Arsitektur Mobile", "Bobot": "35%", "Topik": "Arsitektur 4 lapisan Android, Sandboxing, Permission Model, App Lifecycle, LMK, IPC/Intent, Background Scheduling" },
+        { "Pokok Bahasan": "Mobile Web & Aplikasi", "Bobot": "30%", "Topik": "Native vs Hybrid vs PWA (tradeoff), Mobile-First CSS, viewport meta, optimasi performa (minifikasi, caching)" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Contoh Soal & Kerangka Jawaban Ideal",
+      "lang": "bash",
+      "colorPreset": "github-dark",
+      "lineNumbers": false,
+      "code": "# SOAL ANALISIS KASUS (Tipe paling sering muncul)\n# ─────────────────────────────────────────────────\n# Sebuah startup ingin membangun aplikasi pemesanan makanan.\n# Kebutuhan: iOS + Android, budget terbatas, perlu GPS, tanpa kamera khusus.\n# Strategi pengembangan mana yang direkomendasikan? Jelaskan.\n\n# KERANGKA JAWABAN IDEAL:\nRekomendasi: PWA (Progressive Web App)\n\nAlasan teknis:\n  - GPS → tersedia via Web Geolocation API (tidak perlu native)\n  - iOS + Android → satu codebase, satu tim, biaya setengahnya\n  - Budget terbatas → tidak perlu dua tim (iOS dev + Android dev)\n  - Distribusi → via URL, tidak butuh review App Store (lebih cepat)\n\nKeterbatasan yang diterima:\n  - Tidak akses push notification penuh di iOS (terbatas)\n  - Performa sedikit di bawah native untuk animasi berat\n  - Tapi: untuk aplikasi pemesanan, ini tidak kritis\n\nAlternatif jika GPS + kamera intensif diperlukan:\n  → Hybrid (Capacitor/React Native): performa lebih baik, satu codebase\n  → Native: hanya jika butuh AR, processing kamera real-time, atau game\n\n# POIN PENILAI MENCARI:\n# ✅ Justifikasi berbasis dimensi (hardware, biaya, distribusi)\n# ✅ Menyebut keterbatasan (bukan hanya keunggulan)\n# ✅ Memberikan kondisi kapan alternatif lebih baik\n# ❌ Menjawab 'Native selalu lebih baik' tanpa konteks"
+    },
+    {
+      "section": "progress",
+      "caption": "Komposisi Materi Ujian",
+      "content": [
+        { "label": "Infrastruktur & Jaringan (P1–P3)", "percent": 35, "value": "35%" },
+        { "label": "OS & Arsitektur Mobile (P4–P5)", "percent": 35, "value": "35%" },
+        { "label": "Mobile Web & Aplikasi (P6)", "percent": 30, "value": "30%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul07", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul09", "icon": "next" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "page": "pertemuan_7_review_uts",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 7: Review Komprehensif — Persiapan UTS",
+        "tagline": "UTS menguji kemampuan menganalisis dan menghubungkan konsep — bukan menghafalnya.",
+        "deskripsi": "Sesi pengulasan materi Minggu 1–6 untuk memastikan penguasaan teori, konsep, dan operasi sistem.\nFokus pada koneksi antar konsep: bagaimana standar jaringan mempengaruhi desain OS, dan bagaimana OS mempengaruhi strategi aplikasi.",
+        "cta": [
+          { "text": "Bank Soal", "link": "#quiz-bank", "icon": "book" },
+          { "text": "Jadwal UTS", "link": "#schedule", "icon": "alert" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Koneksi Antar Konsep yang Harus Dipahami",
+      "content": [
+        {
+          "nama": "Jaringan → OS → Aplikasi",
+          "isi": "Karakteristik jaringan (bandwidth terbatas, latency tinggi) memaksa OS merancang LMK dan background job scheduling. OS yang hemat sumber daya memungkinkan aplikasi mobile web berjalan efisien.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Handover → Data Consistency",
+          "isi": "Saat handover terjadi, koneksi terputus sebentar. Aplikasi yang tidak menangani ini dengan baik kehilangan data. Inilah mengapa konsep Offline-First (yang dipelajari di P10-11) menjadi penting.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Native vs PWA → Tradeoff",
+          "isi": "Native memberikan akses penuh ke hardware tapi butuh tim mahal. PWA lebih terjangkau tapi terbatas. Pilihan bergantung pada kebutuhan hardware access dan anggaran tim — bukan preferensi.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Ringkasan Modul 1–6 — Pertanyaan Kunci",
+      "content": [
+        { "Modul": "P1: Fondasi", "Topik": "Wireless vs Mobile Computing", "Pertanyaan Kunci": "Apa perbedaan mendasar keduanya? Berikan contoh yang hanya wireless, hanya mobile, dan keduanya." },
+        { "Modul": "P2: Mobilitas", "Topik": "Device/User/Service Mobility + Handover", "Pertanyaan Kunci": "Apa perbedaan Hard vs Soft Handoff? Mana yang lebih baik untuk voice call dan mengapa?" },
+        { "Modul": "P3: Jaringan", "Topik": "WPAN/WLAN/WMAN/WWAN + IEEE", "Pertanyaan Kunci": "Sebutkan standar IEEE untuk masing-masing kategori. Apa yang membedakan Ad-Hoc dari Infrastructure Mode?" },
+        { "Modul": "P4: OS Mobile", "Topik": "Arsitektur 4 Lapisan + Sandbox", "Pertanyaan Kunci": "Jelaskan fungsi masing-masing lapisan. Mengapa sandboxing lebih ketat di mobile dibanding desktop?" },
+        { "Modul": "P5: OS Lanjutan", "Topik": "LMK + IPC + Intent", "Pertanyaan Kunci": "Jelaskan hierarki proses Android. Apa perbedaan Intent Eksplisit vs Implisit?" },
+        { "Modul": "P6: Mobile Web", "Topik": "Native vs Hybrid vs PWA", "Pertanyaan Kunci": "Klien ingin aplikasi inventaris untuk 2 platform dengan budget terbatas. Strategi mana yang direkomendasikan dan mengapa?" }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "Tiga Kesalahan Paling Umum di Ujian",
+      "content": [
+        {
+          "nama": "Menjawab 'Lebih Baik' Tanpa Dimensi",
+          "isi": "Contoh salah: 'Native lebih baik dari PWA.' Contoh benar: 'Native lebih baik untuk use case yang membutuhkan akses kamera real-time dan performa grafis tinggi, seperti game AR.' Spesifisitas adalah kunci.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Mendefinisikan Tanpa Menjelaskan",
+          "isi": "Soal: 'Jelaskan Handover.' Jawaban buruk: 'Handover adalah pengalihan koneksi.' Jawaban baik: 'Handover adalah pengalihan sesi aktif dari BTS-A ke BTS-B saat perangkat bergerak. Hard Handoff memutus dulu sebelum menyambung, Soft Handoff menyambung keduanya dulu — cocok untuk voice call karena tidak ada jeda.'",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Mengabaikan Konteks Bisnis",
+          "isi": "Soal tentang pemilihan strategi selalu punya konteks: anggaran, tim, kebutuhan hardware. Jawaban yang mengabaikan konteks dan langsung merekomendasikan 'Native' atau 'PWA' menunjukkan pemahaman yang dangkal.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+    {
+      "section": "code",
+      "caption": "Peta Konsep P1–P6 dalam Satu Alur",
+      "lang": "bash",
+      "colorPreset": "monokai",
+      "lineNumbers": false,
+      "code": "# ALUR BERPIKIR: Dari Sinyal Fisik ke Aplikasi di Layar\n\n# P3: Standar Jaringan\n[Gelombang Radio] → IEEE 802.11 (Wi-Fi) → Access Point\n[Gelombang Radio] → 4G/5G NR → Base Station (BTS)\n\n# P2: Mobilitas & Handover\n[Perangkat bergerak] → sinyal melemah ke BTS-A\n                    → handover ke BTS-B (soft/hard)\n                    → koneksi tetap hidup ✅\n\n# P4: OS Menerima Sinyal\n[Linux Kernel] → driver Wi-Fi/LTE menangani paket data\n[Middleware]   → library jaringan memproses HTTP/HTTPS\n[App Framework] → NetworkManager memberi tahu app: 'online!'\n\n# P5: OS Mengelola Proses\n[App di foreground]   → prioritas tertinggi, tidak dimatikan\n[App di background]   → bisa dimatikan LMK kapan saja\n[WorkManager job]     → dijadwalkan untuk sync saat kondisi baik\n\n# P6: Aplikasi di Layar\n[Native]  → akses hardware langsung, performa max, biaya 2x\n[Hybrid]  → 1 codebase, 2 platform, performa cukup\n[PWA]     → URL-based, installable, biaya rendah, offline possible\n\n# KESIMPULAN: Setiap lapisan berpengaruh ke lapisan di atasnya.\n# Jaringan buruk → Handover gagal → App timeout → UX buruk."
+    },
+    {
+      "section": "progress",
+      "caption": "Kesiapan UTS",
+      "content": [
+        { "label": "Cakupan materi Minggu 1–6 sudah diulang", "percent": 100, "value": "Wajib Lengkap" },
+        { "label": "Mampu menjawab soal analisis kasus (bukan hafalan)", "percent": 85, "value": "Target Tinggi" },
+        { "label": "Bobot Penilaian Sesi 7", "percent": 10, "value": "10%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul06", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul08", "icon": "next" }
+      ]
+    }
+  ]
+}

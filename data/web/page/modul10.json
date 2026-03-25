@@ -1,0 +1,91 @@
+{
+  "page": "pertemuan_10_mobile_database_dasar",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 10: Mobile Database & Data Synchronization (Dasar)",
+        "tagline": "Data yang hilang saat sinyal putus bukan fitur — itu cacat desain. Offline-First adalah solusinya.",
+        "deskripsi": "Mempelajari konsep penyimpanan data pada perangkat bergerak, arsitektur database lokal SQLite, dan prinsip dasar sinkronisasi client-server.\nIni adalah lapisan data untuk proyek UAS.",
+        "cta": [
+          { "text": "Struktur SQLite", "link": "#sqlite-basic", "icon": "code" },
+          { "text": "Latihan SQL", "link": "#sql-task", "icon": "check" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Mengapa Penyimpanan Lokal Bukan Opsional di Mobile?",
+      "content": [
+        {
+          "nama": "Koneksi Tidak Selalu Ada",
+          "isi": "Pengguna masuk lift, melewati terowongan, atau berada di daerah lemah sinyal. Aplikasi yang mengandalkan 100% cloud akan frozen. Penyimpanan lokal membuat aplikasi tetap fungsional.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Latensi Network vs Latensi Lokal",
+          "isi": "Baca dari SQLite lokal: ~1ms. Baca dari API server: 100–2000ms tergantung jaringan. Untuk data yang sering diakses (profil, preferensi, task list), lokal selalu lebih cepat.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Offline-First bukan Offline-Only",
+          "isi": "Prinsip: tulis ke lokal dulu, sinkronkan ke server saat koneksi tersedia. Pengguna tidak perlu menunggu — data langsung tersimpan, sinkronisasi terjadi di background.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Opsi Penyimpanan Lokal — Pilih yang Tepat",
+      "content": [
+        { "Teknologi": "SQLite / Room (Android)", "Tipe Data": "Relasional (tabel)", "Kapasitas": "Tidak terbatas (tergantung storage)", "Cocok Untuk": "Data kompleks: task, kontak, transaksi, artikel" },
+        { "Teknologi": "IndexedDB (Web/PWA)", "Tipe Data": "Key-Value dengan index", "Kapasitas": "Biasanya > 1GB", "Cocok Untuk": "PWA: data terstruktur, file biner, caching API" },
+        { "Teknologi": "LocalStorage (Web)", "Tipe Data": "String key-value", "Kapasitas": "~5MB per domain", "Cocok Untuk": "Preferensi, token, state sederhana — BUKAN data besar" },
+        { "Teknologi": "SharedPreferences (Android)", "Tipe Data": "Key-Value primitif", "Kapasitas": "Kecil (KB)", "Cocok Untuk": "Preferensi pengguna, flag, setting aplikasi" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "SQLite Dasar — Operasi CRUD",
+      "lang": "js",
+      "colorPreset": "dracula",
+      "lineNumbers": true,
+      "code": "// Simulasi SQLite operations dalam pseudocode JS\n// (Implementasi nyata menggunakan Web SQL / better-sqlite3 / Room)\n\n// CREATE TABLE\nconst createTaskTable = `\n  CREATE TABLE IF NOT EXISTS tasks (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    title       TEXT NOT NULL,\n    description TEXT,\n    status      TEXT DEFAULT 'pending',\n    priority    INTEGER DEFAULT 1,\n    created_at  TEXT DEFAULT (datetime('now')),\n    synced      INTEGER DEFAULT 0  -- 0 = belum sync, 1 = sudah sync\n  )\n`;\n\n// INSERT — Tambah task baru (langsung ke lokal)\nconst insertTask = `\n  INSERT INTO tasks (title, description, priority, synced)\n  VALUES (?, ?, ?, 0)  -- synced=0: ditandai belum disinkronkan\n`;\n\n// SELECT — Ambil task yang belum selesai\nconst getPendingTasks = `\n  SELECT * FROM tasks\n  WHERE status = 'pending'\n  ORDER BY priority DESC, created_at ASC\n`;\n\n// UPDATE — Tandai task selesai\nconst completeTask = `\n  UPDATE tasks SET status = 'done', synced = 0 WHERE id = ?\n`;\n\n// SELECT — Ambil semua yang belum disinkronkan ke server\nconst getUnsyncedTasks = `\n  SELECT * FROM tasks WHERE synced = 0\n`;"
+    },
+
+    {
+      "section": "table",
+      "caption": "Mekanisme Sinkronisasi Data — Pull vs Push",
+      "content": [
+        { "Metode": "Pull (Polling)", "Cara Kerja": "Perangkat secara berkala (misal tiap 5 menit) mengirim request ke server untuk mengecek data baru", "Kelebihan": "Sederhana diimplementasi", "Kekurangan": "Boros baterai dan bandwidth" },
+        { "Metode": "Push (FCM/APNs)", "Cara Kerja": "Server mengirim notifikasi ke perangkat saat ada data baru menggunakan FCM atau APNs", "Kelebihan": "Real-time, hemat baterai", "Kekurangan": "Butuh server push infrastructure" },
+        { "Metode": "REST API (On-Demand)", "Cara Kerja": "Perangkat fetch data saat diperlukan (saat user membuka section tertentu)", "Kelebihan": "Efisien, data selalu fresh", "Kekurangan": "Tidak berjalan saat offline" }
+      ]
+    },
+
+    {
+      "section": "progress",
+      "caption": "Karakteristik & Tantangan",
+      "content": [
+        { "label": "Memory footprint SQLite: sangat kecil, ideal untuk mobile", "percent": 90, "value": "Efisien" },
+        { "label": "Kolom 'synced' sebagai penanda status sinkronisasi", "percent": 80, "value": "Pola Kritis" },
+        { "label": "Bobot Penilaian Sesi 10", "percent": 5, "value": "5%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul09", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul11", "icon": "next" }
+      ]
+    }
+  ]
+}

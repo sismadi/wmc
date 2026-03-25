@@ -1,0 +1,90 @@
+{
+  "page": "pertemuan_6_teknologi_mobile_web_aplikasi",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 6: Teknologi Mobile Web dan Aplikasi",
+        "tagline": "Native, Hybrid, atau Web — bukan soal mana yang terbaik, tapi mana yang paling tepat untuk konteks Anda.",
+        "deskripsi": "Mempelajari strategi pengembangan aplikasi berbasis web yang dioptimalkan untuk perangkat bergerak, mencakup responsivitas, optimasi performa, dan komparasi pendekatan pengembangan.\nPilihan strategi ini adalah keputusan arsitektural yang berdampak sepanjang hidup produk.",
+        "cta": [
+          { "text": "Media Queries", "link": "#css", "icon": "code" },
+          { "text": "Latihan Soal", "link": "#quiz", "icon": "check" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Tiga Strategi Pengembangan — Bukan Soal Mana Terbaik",
+      "content": [
+        {
+          "nama": "Native App",
+          "isi": "Dibangun khusus untuk satu platform (Swift/Kotlin). Performa maksimal, akses hardware penuh. Tapi: butuh tim terpisah untuk iOS dan Android, biaya 2x lipat.",
+          "icon": "setting/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Hybrid App",
+          "isi": "Web tech (HTML/CSS/JS) dibungkus dalam shell native (Capacitor, React Native). Satu codebase untuk dua platform. Performa menengah — cukup untuk mayoritas aplikasi bisnis.",
+          "icon": "code/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Mobile Web / PWA",
+          "isi": "Diakses via browser, tidak perlu instalasi. Progressive Web App menambahkan kemampuan 'native-like': installable, offline, push notification. Biaya paling efisien.",
+          "icon": "search/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Perbandingan Strategis Tiga Pendekatan",
+      "content": [
+        { "Dimensi": "Akses Hardware", "Native": "Penuh (kamera, NFC, ARKit)", "Hybrid": "Menengah via plugin", "Mobile Web/PWA": "Terbatas (GPS, kamera via API)" },
+        { "Dimensi": "Performa", "Native": "Maksimal (60fps konsisten)", "Hybrid": "Cukup baik (tergantung bridge)", "Mobile Web/PWA": "Standar browser (terus meningkat)" },
+        { "Dimensi": "Biaya Tim", "Native": "Tinggi (2 tim: iOS + Android)", "Hybrid": "Menengah (1 tim, 2 platform)", "Mobile Web/PWA": "Rendah (1 tim, semua platform)" },
+        { "Dimensi": "Distribusi", "Native": "App Store / Play Store", "Hybrid": "App Store / Play Store", "Mobile Web/PWA": "URL langsung, opsional install" },
+        { "Dimensi": "Pilihan Tepat", "Native": "Game, AR/VR, app kamera intensif", "Hybrid": "Aplikasi bisnis standar", "Mobile Web/PWA": "Content apps, e-commerce, news" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Teknik Responsivitas — Mobile-First CSS",
+      "lang": "css",
+      "colorPreset": "nord",
+      "lineNumbers": true,
+      "code": "/* ===== MOBILE-FIRST APPROACH ===== */\n/* Base style: rancang untuk layar kecil dahulu */\n.container {\n  width: 100%;\n  padding: 0 1rem;\n  font-size: 16px; /* Minimum untuk keterbacaan di mobile */\n}\n\n.btn {\n  min-height: 44px;  /* Touch target minimum Apple HIG */\n  min-width: 44px;   /* 44x44px adalah standar industri */\n  padding: 0.75rem 1.25rem;\n}\n\n/* Scale up untuk layar lebih besar */\n@media (min-width: 768px) {\n  .container { max-width: 720px; margin: 0 auto; }\n}\n\n@media (min-width: 1024px) {\n  .container { max-width: 960px; }\n  .grid { display: grid; grid-template-columns: repeat(3, 1fr); }\n}\n\n/* ===== VIEWPORT META — WAJIB ADA ===== */\n/* <meta name='viewport' content='width=device-width, initial-scale=1'> */\n/* Tanpa ini: browser zoom-out dan tampilkan versi desktop di mobile */"
+    },
+
+    {
+      "section": "code",
+      "caption": "Perbandingan: Cara Native vs PWA Akses GPS",
+      "lang": "js",
+      "colorPreset": "nord",
+      "lineNumbers": true,
+      "code": "// ===== NATIVE ANDROID (Kotlin/Java) =====\n// Akses GPS langsung via OS API — performa maksimal\n// val locationManager = getSystemService(LOCATION_SERVICE) as LocationManager\n// locationManager.requestLocationUpdates(GPS_PROVIDER, 1000, 5f, locationListener)\n\n// ===== MOBILE WEB / PWA (JavaScript) =====\n// Akses GPS melalui Web API — sama fungsionalnya, beda lapisan\nasync function getLocation() {\n  if (!('geolocation' in navigator)) {\n    showToast('GPS tidak didukung browser ini', 'error');\n    return null;\n  }\n\n  return new Promise((resolve, reject) => {\n    navigator.geolocation.getCurrentPosition(\n      position => {\n        const { latitude, longitude, accuracy } = position.coords;\n        console.log(`Lokasi: ${latitude}, ${longitude} (±${accuracy}m)`);\n        resolve({ latitude, longitude });\n      },\n      error => {\n        // Error codes: 1=PERMISSION_DENIED, 2=UNAVAILABLE, 3=TIMEOUT\n        const messages = {\n          1: 'Izin GPS ditolak pengguna',\n          2: 'GPS tidak tersedia saat ini',\n          3: 'Timeout — coba lagi'\n        };\n        reject(messages[error.code] || 'Error tidak diketahui');\n      },\n      { timeout: 10000, maximumAge: 60000 } // Cache lokasi 1 menit\n    );\n  });\n}\n\n// ===== WEB API LAIN YANG TERSEDIA DI PWA =====\n// navigator.mediaDevices.getUserMedia()   → Kamera & Mikrofon\n// DeviceOrientationEvent                 → Giroskop\n// window.DeviceMotionEvent               → Akselerometer\n// navigator.vibrate(200)                 → Haptic feedback"
+    },
+    {
+      "section": "progress",
+      "caption": "Pilar Optimasi Performa Mobile Web",
+      "content": [
+        { "label": "Minifikasi CSS/JS + Kompresi Gzip/Brotli", "percent": 80, "value": "Kecepatan Load" },
+        { "label": "Caching strategi yang tepat (Service Worker)", "percent": 70, "value": "Efisiensi" },
+        { "label": "Bobot Penilaian Sesi 6", "percent": 10, "value": "10%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul05", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul07", "icon": "next" }
+      ]
+    }
+  ]
+}

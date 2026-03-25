@@ -1,0 +1,89 @@
+{
+  "page": "pertemuan_13_mobile_ux_ui_lanjutan",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 13: Mobile UX & Desain Antarmuka Lanjutan",
+        "tagline": "Skeleton screen bukan loading spinner yang lebih keren — ini strategi psikologi persepsi waktu.",
+        "deskripsi": "Pendalaman teknik perancangan antarmuka kompleks, pola interaksi modern, dan metode evaluasi UX standar industri.\nUX yang baik tidak dirasakan pengguna — mereka hanya merasa 'enak dipakai'.",
+        "cta": [
+          { "text": "Panduan Material", "link": "#material-design", "icon": "book" },
+          { "text": "Tugas Evaluasi", "link": "#ux-test", "icon": "check" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "3 Pola Desain yang Meningkatkan Persepsi Kualitas",
+      "content": [
+        {
+          "nama": "Skeleton Screens",
+          "isi": "Placeholder berwarna abu-abu berbentuk konten nyata yang muncul saat loading. Secara psikologis membuat pengguna menilai loading lebih cepat dibanding spinner — meski durasi sebenarnya sama. Digunakan oleh LinkedIn, Facebook, YouTube.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Progressive Disclosure",
+          "isi": "Sembunyikan opsi kompleks di balik tindakan sederhana. Tampilkan detail hanya saat pengguna membutuhkan. Contoh: tombol 'Lainnya' menyembunyikan filter tambahan. Layar bersih = fokus lebih baik.",
+          "icon": "menu/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Optimistic UI",
+          "isi": "Tampilkan hasil aksi sebelum konfirmasi server. Contoh: saat like Instagram, heart langsung merah — tanpa menunggu server. Jika server gagal, rollback. Membuat app terasa instan.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "CSS: Skeleton Screen Implementation",
+      "lang": "css",
+      "colorPreset": "nord",
+      "lineNumbers": true,
+      "code": "/* ===== SKELETON SCREEN ===== */\n.skeleton {\n  background: linear-gradient(\n    90deg,\n    #e2e8f0 25%,\n    #f1f5f9 50%,    /* Shimmer effect */\n    #e2e8f0 75%\n  );\n  background-size: 200% 100%;\n  animation: shimmer 1.5s infinite;\n  border-radius: 4px;\n}\n\n@keyframes shimmer {\n  0%   { background-position: 200% 0; }\n  100% { background-position: -200% 0; }\n}\n\n/* Placeholder untuk card task */\n.skeleton-card {\n  padding: 1rem;\n  border-radius: 8px;\n  margin-bottom: 0.75rem;\n}\n\n.skeleton-title  { height: 20px; width: 70%; margin-bottom: 0.5rem; }\n.skeleton-text   { height: 14px; width: 90%; margin-bottom: 0.25rem; }\n.skeleton-text.short { width: 40%; }\n\n/* ===== ONLINE/OFFLINE INDICATOR ===== */\n.status-bar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  padding: 0.4rem;\n  text-align: center;\n  font-size: 0.75rem;\n  font-weight: 600;\n  transform: translateY(-100%);\n  transition: transform 0.3s ease;\n  z-index: 999;\n}\n\n.status-bar.offline {\n  background: #dc2626;\n  color: white;\n  transform: translateY(0);\n}\n\n.status-bar.reconnected {\n  background: #16a34a;\n  color: white;\n  transform: translateY(0);\n}"
+    },
+
+    {
+      "section": "table",
+      "caption": "Metode Evaluasi UX Standar Industri",
+      "content": [
+        { "Metode": "Usability Testing", "Cara Kerja": "5 pengguna nyata diminta menyelesaikan task tertentu — observer mencatat hambatan navigasi", "Kapan": "Sebelum launch dan setelah update besar" },
+        { "Metode": "A/B Testing", "Cara Kerja": "50% pengguna lihat versi A, 50% versi B — ukur konversi, retensi, atau task completion rate", "Kapan": "Untuk keputusan desain berbasis data" },
+        { "Metode": "Heuristic Evaluation", "Cara Kerja": "Expert menilai desain berdasarkan 10 heuristik Nielsen: visibility of status, user control, consistency, error prevention...", "Kapan": "Audit cepat tanpa user testing" },
+        { "Metode": "Analytics & Heatmap", "Cara Kerja": "Track tap, scroll depth, dan waktu per layar. Heatmap menunjukkan area yang sering/jarang disentuh", "Kapan": "Monitoring berkelanjutan post-launch" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Implementasi Optimistic UI — Task Langsung Muncul",
+      "lang": "js",
+      "colorPreset": "github-dark",
+      "lineNumbers": true,
+      "code": "// ===== POLA OPTIMISTIC UI =====\n// Tampilkan hasil SEBELUM konfirmasi server — buat app terasa instan\n\nasync function completeTask(taskId) {\n  // STEP 1: Update UI segera (optimistic)\n  const taskEl = document.getElementById(`task-${taskId}`);\n  taskEl.classList.add('completed');        // Langsung centang\n  taskEl.style.opacity = '0.6';            // Visual feedback selesai\n  showToast('Tugas selesai! ✓');\n\n  // STEP 2: Simpan ke lokal dulu\n  updateLocalTask(taskId, { status: 'done' });\n\n  // STEP 3: Kirim ke server di background\n  try {\n    await fetch(`/api/tasks/${taskId}`, {\n      method: 'PATCH',\n      body: JSON.stringify({ status: 'done' }),\n      headers: { 'Content-Type': 'application/json' }\n    });\n    // Berhasil: tidak perlu lakukan apa-apa, UI sudah benar\n  } catch (err) {\n    // GAGAL: Rollback UI\n    taskEl.classList.remove('completed');\n    taskEl.style.opacity = '1';\n    showToast('Gagal menyimpan — coba lagi', 'error');\n    // Tambahkan ke Sync Queue untuk dicoba ulang saat online\n    addToSyncQueue('UPDATE', { id: taskId, status: 'done' });\n  }\n}\n\n// Bandingkan dengan pola TANPA optimistic UI:\nasync function completeTaskSlow(taskId) {\n  // Pengguna menunggu response server sebelum UI berubah\n  // Jika jaringan lambat: 2-3 detik tombol terasa 'mati'\n  const res = await fetch(`/api/tasks/${taskId}`, { method: 'PATCH' });\n  if (res.ok) { updateUI(taskId); } // ← Baru update setelah server OK\n}"
+    },
+    {
+      "section": "progress",
+      "caption": "Aksesibilitas & Kualitas Desain",
+      "content": [
+        { "label": "Contrast ratio minimum 4.5:1 (WCAG AA) untuk teks normal", "percent": 95, "value": "Aksesibilitas Wajib" },
+        { "label": "Skeleton screen untuk semua loading state > 300ms", "percent": 80, "value": "UAS Requirement" },
+        { "label": "Bobot Penilaian Sesi 13", "percent": 10, "value": "10%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul12", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul14", "icon": "next" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "page": "pertemuan_4_mobile_computing_os",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 4: Mobile Computing & Sistem Operasi Mobile",
+        "tagline": "OS mobile bukan versi kecil dari desktop — ia adalah sistem yang dirancang ulang dari nol untuk kendala fisik yang sangat berbeda.",
+        "deskripsi": "Mendalami arsitektur sistem operasi mobile, manajemen sumber daya terbatas, dan mekanisme keamanan sandboxing.\nMemahami lapisan ini menjelaskan mengapa aplikasi mobile berperilaku berbeda dari aplikasi desktop.",
+        "cta": [
+          { "text": "Struktur Kernel", "link": "#architecture", "icon": "setting" },
+          { "text": "Latihan Soal", "link": "#quiz", "icon": "check" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Mengapa OS Mobile Sangat Berbeda dari OS Desktop?",
+      "content": [
+        {
+          "nama": "Constraint yang Berbeda Total",
+          "isi": "Desktop: listrik tak terbatas, RAM besar, pendinginan aktif. Mobile: baterai 4000 mAh, RAM 4-12 GB, pendinginan pasif. Setiap desain keputusan OS mobile dipengaruhi oleh constraint ini.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Keamanan Lebih Ketat",
+          "isi": "HP Anda menyimpan foto pribadi, rekening bank, dan lokasi real-time. OS mobile menerapkan sandboxing wajib — setiap aplikasi terisolasi satu sama lain. Desktop OS tradisional jauh lebih permisif.",
+          "icon": "lock/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Interaksi yang Berbeda",
+          "isi": "Tidak ada mouse. Tidak ada keyboard fisik permanen. Layar sentuh, giroskop, dan akselerometer menjadi input primer. UI framework harus dirancang ulang dari fondasi.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Arsitektur OS Android — 4 Lapisan",
+      "content": [
+        { "Lapisan": "Linux Kernel", "Fungsi": "Driver hardware, manajemen memori, proses, dan keamanan level rendah", "Contoh Komponen": "Driver kamera, Wi-Fi, Bluetooth, USB" },
+        { "Lapisan": "Native Libraries & Android Runtime", "Fungsi": "Library grafis (OpenGL), database (SQLite), multimedia, dan ART virtual machine", "Contoh Komponen": "SQLite, WebKit, libc, ART" },
+        { "Lapisan": "Application Framework", "Fungsi": "API untuk developer mengakses fitur perangkat tanpa akses hardware langsung", "Contoh Komponen": "LocationManager, CameraManager, NotificationManager" },
+        { "Lapisan": "Applications", "Fungsi": "Aplikasi pengguna yang berjalan di atas framework dengan izin terbatas", "Contoh Komponen": "WhatsApp, Maps, Camera, semua app dari Play Store" }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "3 Mekanisme Keamanan Fundamental",
+      "content": [
+        {
+          "nama": "Sandboxing",
+          "isi": "Setiap aplikasi berjalan dalam 'kotak pasir' terisolasi dengan UID Linux unik. App A tidak bisa membaca data App B kecuali ada Intent eksplisit atau permission yang diberikan pengguna.",
+          "icon": "lock/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Permission Model",
+          "isi": "Sebelum mengakses GPS, kamera, atau kontak, aplikasi harus meminta izin pengguna secara eksplisit. Pengguna bisa mencabut izin kapan saja. Ini berbeda 180 derajat dari model desktop.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "App Lifecycle Management",
+          "isi": "OS secara otomatis mematikan aplikasi di background saat memori menipis. Developer HARUS menyimpan state aplikasi sebelum ini terjadi — ini alasan mengapa data hilang saat HP restart.",
+          "icon": "setting/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "App Lifecycle — Kenapa Data Bisa Hilang?",
+      "lang": "js",
+      "colorPreset": "dracula",
+      "lineNumbers": true,
+      "code": "// Simulasi App Lifecycle Android dalam pseudocode JS\n// Memahami ini menjelaskan kenapa form yang tidak di-save hilang saat HP mati\n\nclass MobileApp {\n\n  // onCreate / onResume — Aplikasi aktif di layar\n  onForeground() {\n    this.resumeAnimations();\n    this.reloadFreshData();    // Refresh data yang mungkin stale\n    console.log('[Lifecycle] ACTIVE — rendering & interaksi berjalan');\n  }\n\n  // onPause — Aplikasi masih terlihat tapi tidak fokus (misal: dialog muncul)\n  onPaused() {\n    this.pauseAnimations();   // Hemat CPU\n    this.saveDraftToLocal();  // ← SIMPAN STATE SEKARANG\n    console.log('[Lifecycle] PAUSED — simpan state kritis');\n  }\n\n  // onStop — Aplikasi tidak terlihat (di-minimize)\n  onBackground() {\n    this.releaseCamera();     // Lepas resource eksklusif\n    this.saveFullState();     // ← SIMPAN SEMUA STATE\n    console.log('[Lifecycle] BACKGROUND — mungkin dimatikan OS kapan saja');\n  }\n\n  // onDestroy — OS memutuskan untuk mematikan aplikasi (LMK)\n  onKilled() {\n    // ⚠️ Tidak selalu dipanggil — OS bisa langsung kill proses\n    // Itulah mengapa simpan di onPaused/onBackground, bukan di sini\n    console.log('[Lifecycle] KILLED — semua data di memori hilang');\n  }\n}\n\n// Pelajaran: Data di variable JS (RAM) hilang saat killed.\n// Data di LocalStorage / IndexedDB tetap ada — itulah nilainya."
+    },
+    {
+      "section": "progress",
+      "caption": "Karakteristik Operasional OS",
+      "content": [
+        { "label": "Power Management: baterai adalah sumber daya paling kritis", "percent": 90, "value": "Prioritas Utama" },
+        { "label": "Memory Management: RAM terbatas, OS agresif terminasi proses", "percent": 70, "value": "Desain Kritis" },
+        { "label": "Bobot Penilaian Sesi 4", "percent": 5, "value": "5%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul03", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul05", "icon": "next" }
+      ]
+    }
+  ]
+}

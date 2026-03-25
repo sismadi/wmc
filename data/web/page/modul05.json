@@ -1,0 +1,100 @@
+{
+  "page": "pertemuan_5_mobile_computing_os_lanjutan",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 5: Mobile Computing & OS Lanjutan",
+        "tagline": "Low Memory Killer terdengar kejam — dan memang begitulah cara OS mobile bertahan hidup.",
+        "deskripsi": "Fokus pada mekanisme internal kompleks: manajemen proses bertingkat, komunikasi antar-proses (IPC), optimasi performa, dan sinkronisasi data saat koneksi tidak stabil.\nIni adalah materi yang menjelaskan perilaku HP Anda yang selama ini terasa 'ajaib'.",
+        "cta": [
+          { "text": "Materi IPC", "link": "#ipc", "icon": "code" },
+          { "text": "Tugas Mandiri", "link": "#tugas", "icon": "book" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Hierarki Proses Android — Siapa yang Mati Duluan?",
+      "content": [
+        {
+          "nama": "Foreground Process (Prioritas 1)",
+          "isi": "Aplikasi yang sedang berinteraksi dengan pengguna. Hampir tidak pernah dimatikan. Contoh: aplikasi yang sedang Anda ketik atau tonton.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Visible & Service Process (Prioritas 2-3)",
+          "isi": "Visible: terlihat tapi tidak di foreground (misal: dialog di atas app lain). Service: berjalan di background untuk tugas penting (musik, download, GPS tracking).",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Cached Process (Prioritas Terendah)",
+          "isi": "Aplikasi yang sudah di-minimize tapi masih di memori untuk membuka ulang lebih cepat. Low Memory Killer (LMK) akan membunuh ini pertama saat RAM menipis — tanpa memberitahu pengguna.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "IPC & Intents — Cara Aman Aplikasi Berkomunikasi",
+      "content": [
+        {
+          "nama": "Intent (Android)",
+          "isi": "Mekanisme pesan untuk meminta tindakan dari komponen lain. Intent Eksplisit: memanggil komponen spesifik. Intent Implisit: meminta tindakan (buka URL, share foto) dan OS memilih app yang cocok.",
+          "icon": "setting/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Content Provider",
+          "isi": "Antarmuka standar untuk berbagi data antar aplikasi dengan aman. Contoh: aplikasi Anda meminta akses kontak telepon melalui ContentProvider — tidak bisa akses database kontak langsung.",
+          "icon": "users/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Contoh: Intent Implisit di Android",
+      "lang": "js",
+      "colorPreset": "dracula",
+      "lineNumbers": true,
+      "code": "// Analogi Intent dalam pseudocode JavaScript\n// Intent Eksplisit: panggil komponen spesifik\nconst explicitIntent = {\n  target: 'com.myapp.ProfileActivity',  // Spesifik!\n  data: { userId: 'user_123' }\n};\nstartActivity(explicitIntent);\n\n// Intent Implisit: minta OS pilihkan app yang cocok\nconst implicitIntent = {\n  action: 'ACTION_VIEW',\n  data: 'https://piawai.id',\n  // OS akan tanya: 'Buka dengan Chrome atau Firefox?'\n};\nstartActivity(implicitIntent);\n\n// Intent untuk berbagi (Share Sheet)\nconst shareIntent = {\n  action: 'ACTION_SEND',\n  type: 'text/plain',\n  data: 'Coba lihat artikel ini: https://example.com'\n  // OS menampilkan semua app yang bisa menerima teks\n};"
+    },
+
+    {
+      "section": "table",
+      "caption": "Detail Teknis & Arsitektur Lanjutan",
+      "content": [
+        { "Aspek": "Low Memory Killer (LMK)", "Keterangan": "Daemon yang secara proaktif mematikan cached processes saat available RAM < threshold. Threshold berbeda per level prioritas." },
+        { "Aspek": "WorkManager / JobScheduler", "Keterangan": "Framework untuk menjadwalkan pekerjaan background yang guaranteed: sync data, upload foto, analitik — berjalan bahkan setelah app ditutup." },
+        { "Aspek": "Keamanan Data-at-Rest", "Keterangan": "Android 10+: enkripsi file-based (FBE) wajib. Setiap file dienkripsi dengan key unik per pengguna. Data tidak terbaca meski storage dilepas." },
+        { "Aspek": "Event-Driven Architecture", "Keterangan": "OS menyiarkan broadcast (ConnectivityChange, BatteryLow, LocationChange). App mendaftarkan BroadcastReceiver untuk bereaksi tanpa polling." }
+      ]
+    },
+
+    {
+      "section": "progress",
+      "caption": "Optimasi & Keamanan Sistem",
+      "content": [
+        { "label": "LMK: memahami mengapa app 'restart sendiri' saat dibuka kembali", "percent": 85, "value": "Penting" },
+        { "label": "Background Job Scheduling: async task yang reliable", "percent": 90, "value": "Optimal" },
+        { "label": "Bobot Penilaian Sesi 5", "percent": 10, "value": "10%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul04", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul06", "icon": "next" }
+      ]
+    }
+  ]
+}

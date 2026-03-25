@@ -1,0 +1,115 @@
+{
+  "page": "pertemuan_3_teknologi_jaringan_nirkabel",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 3: Teknologi Jaringan Nirkabel",
+        "tagline": "Dari Bluetooth di telinga Anda hingga 5G yang menghubungkan kota — semua mengikuti standar yang sama.",
+        "deskripsi": "Fokus pada infrastruktur fisik, klasifikasi cakupan geografis, dan protokol standar IEEE yang memungkinkan komunikasi data tanpa kabel.\nMemahami standar ini menjelaskan mengapa Wi-Fi Anda kompatibel dengan router merek apapun.",
+        "cta": [
+          { "text": "Standar IEEE", "link": "#protocol", "icon": "code" },
+          { "text": "Latihan Soal", "link": "#quiz", "icon": "check" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Klasifikasi Jaringan Berdasarkan Cakupan",
+      "content": [
+        {
+          "nama": "WPAN — Personal Area",
+          "isi": "Radius ~10 meter. Bluetooth (IEEE 802.15.1) untuk headset dan keyboard. Zigbee untuk sensor IoT. NFC untuk pembayaran tap. Anda menggunakannya setiap hari tanpa sadar.",
+          "icon": "user/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "WLAN — Local Area",
+          "isi": "Radius ~100 meter. Wi-Fi (IEEE 802.11) untuk koneksi gedung dan rumah. Dari 802.11b (11 Mbps, 1999) hingga 802.11ax/Wi-Fi 6 (9.6 Gbps, 2019). Standar paling familiar.",
+          "icon": "home/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "WMAN — Metropolitan Area",
+          "isi": "Radius ~50 km. WiMAX (IEEE 802.16) untuk koneksi antar gedung atau area kota. Digunakan ISP untuk layanan internet fixed wireless.",
+          "icon": "users/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "WWAN — Wide Area",
+          "isi": "Cakupan nasional/global. Jaringan seluler 2G/3G/4G/5G. Dioperasikan oleh carrier (Telkomsel, XL, Indosat). Inilah yang membuat HP Anda terhubung saat jauh dari Wi-Fi.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Standar IEEE dan Teknologi Turunannya",
+      "content": [
+        { "Standar": "IEEE 802.11 (Wi-Fi)", "Varian Utama": "802.11a/b/g/n/ac/ax", "Frekuensi": "2.4 GHz & 5 GHz", "Penggunaan": "WLAN rumah, kantor, hotspot publik" },
+        { "Standar": "IEEE 802.15.1 (Bluetooth)", "Varian Utama": "BT 4.0 (LE), BT 5.0", "Frekuensi": "2.4 GHz", "Penggunaan": "WPAN: headset, keyboard, wearable" },
+        { "Standar": "IEEE 802.15.4 (Zigbee)", "Varian Utama": "Zigbee 3.0", "Frekuensi": "2.4 GHz", "Penggunaan": "IoT sensor, smart home automation" },
+        { "Standar": "IEEE 802.16 (WiMAX)", "Varian Utama": "802.16e (Mobile), 802.16m", "Frekuensi": "2–11 GHz", "Penggunaan": "WMAN, ISP fixed wireless" }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "Dua Topologi Jaringan Nirkabel",
+      "content": [
+        {
+          "nama": "Infrastructure Mode",
+          "isi": "Semua perangkat berkomunikasi melalui Access Point/Base Station. Lebih terkelola, coverage lebih luas, bisa terhubung ke internet. Ini yang Anda gunakan di rumah dan kantor.",
+          "icon": "home/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Ad-Hoc Mode (Mesh)",
+          "isi": "Perangkat berkomunikasi langsung satu sama lain tanpa infrastruktur. Berguna saat bencana alam merusak infrastruktur, atau di lokasi terpencil. Bluetooth dan Wi-Fi Direct menggunakan mode ini.",
+          "icon": "users/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Media Transmisi Nirkabel — Karakteristik Fisik",
+      "content": [
+        { "Media": "Gelombang Radio (RF)", "Frekuensi": "3 kHz – 300 GHz", "Karakteristik": "Menembus dinding, jarak jauh", "Digunakan Oleh": "Wi-Fi, Bluetooth, 4G/5G" },
+        { "Media": "Microwave", "Frekuensi": "1–300 GHz", "Karakteristik": "Directional, kapasitas tinggi, butuh line-of-sight", "Digunakan Oleh": "Backhaul BTS, satellite link" },
+        { "Media": "Inframerah (IR)", "Frekuensi": "300 GHz – 400 THz", "Karakteristik": "Tidak menembus dinding, jarak sangat dekat", "Digunakan Oleh": "Remote TV, IrDA (sudah jarang)" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Deteksi Jaringan via Web API — WPAN/WLAN/WWAN",
+      "lang": "js",
+      "colorPreset": "github-dark",
+      "lineNumbers": true,
+      "code": "// Browser Network Information API — deteksi tipe koneksi aktif\n// Berguna untuk PWA yang perlu menyesuaikan perilaku per tipe jaringan\n\nif ('connection' in navigator) {\n  const conn = navigator.connection;\n\n  console.log('Tipe koneksi :', conn.effectiveType); // '4g', '3g', '2g', 'slow-2g'\n  console.log('Downlink (Mbps):', conn.downlink);\n  console.log('RTT (ms)       :', conn.rtt);          // Round Trip Time\n  console.log('Data Saver      :', conn.saveData);    // Pengguna aktifkan mode hemat\n\n  // Sesuaikan kualitas media berdasarkan kecepatan koneksi\n  function getMediaQuality() {\n    switch (conn.effectiveType) {\n      case '4g'   : return 'high';     // WWAN 4G/5G — muat gambar resolusi penuh\n      case '3g'   : return 'medium';   // WWAN 3G — kompres gambar\n      case '2g'   : return 'low';      // WWAN 2G — hanya teks, skip gambar\n      case 'slow-2g': return 'minimal'; // GPRS/Edge — mode teks saja\n      default     : return 'high';     // Wi-Fi (WLAN) — asumsikan cepat\n    }\n  }\n\n  // Monitor perubahan koneksi secara real-time\n  conn.addEventListener('change', () => {\n    console.log(`[Network Change] Sekarang: ${conn.effectiveType}`);\n    if (conn.effectiveType === 'slow-2g') {\n      showToast('Koneksi lambat — memuat versi ringan', 'warning');\n    }\n  });\n}\n\n// Catatan klasifikasi:\n// Wi-Fi di rumah/kantor = WLAN (IEEE 802.11)\n// Bluetooth = WPAN (IEEE 802.15)\n// 4G/5G = WWAN\n// Ketiga-tiganya adalah 'wireless' tapi berbeda coverage dan use case"
+    },
+    {
+      "section": "progress",
+      "caption": "Parameter Pembelajaran",
+      "content": [
+        { "label": "Mampu klasifikasikan WPAN/WLAN/WMAN/WWAN dengan radius dan contoh", "percent": 85, "value": "Kritis" },
+        { "label": "Memahami perbedaan Infrastructure vs Ad-Hoc mode", "percent": 80, "value": "Penting" },
+        { "label": "Bobot Penilaian Sesi 3", "percent": 5, "value": "5%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul02", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul04", "icon": "next" }
+      ]
+    }
+  ]
+}

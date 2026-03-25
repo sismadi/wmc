@@ -1,0 +1,117 @@
+{
+  "page": "pertemuan_12_mobile_ux_ui_dasar",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 12: Mobile UX & Desain Antarmuka Dasar",
+        "tagline": "Tombol yang tidak bisa ditekan ibu jari adalah tombol yang tidak berguna — berapapun bagusnya kodenya.",
+        "deskripsi": "Memahami filosofi desain untuk perangkat genggam, prinsip HCI, dan teknik perancangan antarmuka untuk layar terbatas.\nDesain yang baik adalah yang tidak terlihat — pengguna fokus pada tujuan, bukan cara menggunakan interface.",
+        "cta": [
+          { "text": "Prinsip UI", "link": "#ui-principles", "icon": "book" },
+          { "text": "Latihan Wireframe", "link": "#task-design", "icon": "code" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Mengapa Desain Mobile Sangat Berbeda dari Desktop?",
+      "content": [
+        {
+          "nama": "Layar Kecil, Konten Sama",
+          "isi": "Desktop: 1920x1080px dengan mouse presisi. Mobile: 390x844px dioperasikan jari. Setiap elemen harus diprioritaskan — tidak ada ruang untuk informasi sekunder yang selalu terlihat.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Satu Tangan, Satu Jempol",
+          "isi": "Studi menunjukkan 49% pengguna memegang HP dengan satu tangan. Ibu jari hanya bisa menjangkau area tertentu secara natural. Elemen penting yang ditempatkan di area tidak terjangkau = UX buruk.",
+          "icon": "user/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Konteks Penggunaan Berbeda",
+          "isi": "Pengguna mobile sering sambil berjalan, di transportasi, atau dalam situasi tidak ideal. UI harus toleran terhadap gangguan: state tersimpan otomatis, navigasi mudah diulang, dan tidak membutuhkan konsentrasi penuh.",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "stats",
+      "caption": "3 Prinsip Desain Mobile yang Tidak Boleh Dilanggar",
+      "content": [
+        {
+          "nama": "Thumb Zone",
+          "isi": "Zona hijau (mudah dijangkau satu ibu jari): area tengah-bawah layar. Zona kuning (butuh gerakan): sisi kiri-kanan. Zona merah (sangat sulit): sudut atas. Semua aksi utama harus di zona hijau.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Touch Target 44x44px",
+          "isi": "Ujung jari manusia rata-rata 44–57px. Tombol lebih kecil dari 44px akan sering tersentuh salah. Apple Human Interface Guidelines dan Google Material Design sama-sama menetapkan 44px sebagai minimum.",
+          "icon": "lock/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Micro-Interactions",
+          "isi": "Animasi kecil yang memberikan umpan balik: tombol yang 'tertekan' saat diklik, checkbox yang berubah dengan animasi, pull-to-refresh yang terasa natural. Tanpa ini, UI terasa 'mati' dan tidak responsif.",
+          "icon": "setting/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "CSS: Implementasi Touch-Friendly UI",
+      "lang": "css",
+      "colorPreset": "dracula",
+      "lineNumbers": true,
+      "code": "/* ===== TOUCH TARGET MINIMUM ===== */\n.btn, a, [role='button'], input[type='checkbox'] + label {\n  min-height: 44px;\n  min-width: 44px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0.75rem 1rem;\n  cursor: pointer;\n  /* Hapus tap highlight default mobile browser */\n  -webkit-tap-highlight-color: transparent;\n}\n\n/* ===== THUMB ZONE NAVIGATION ===== */\n/* Bottom navigation: menempatkan navigasi utama di zona hijau */\n.bottom-nav {\n  position: fixed;\n  bottom: 0;\n  left: 0;\n  right: 0;\n  height: 56px;\n  display: flex;\n  background: #fff;\n  border-top: 1px solid #e2e8f0;\n  /* Safe area untuk notch iPhone */\n  padding-bottom: env(safe-area-inset-bottom);\n}\n\n.bottom-nav-item {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  min-height: 44px;\n  font-size: 11px;\n  color: #64748b;\n  transition: color 0.2s;\n}\n\n.bottom-nav-item.active { color: #2563eb; }\n\n/* ===== MICRO-INTERACTION: SCALE ON PRESS ===== */\n.btn:active {\n  transform: scale(0.96);\n  transition: transform 0.1s ease;\n}"
+    },
+
+    {
+      "section": "table",
+      "caption": "Pola Navigasi Mobile — Pilih yang Tepat",
+      "content": [
+        { "Pola": "Bottom Navigation Bar", "Kapan": "3–5 destinasi utama yang setara", "Contoh App": "Instagram, Tokopedia, YouTube" },
+        { "Pola": "Tab Bar (iOS)", "Kapan": "Sama dengan Bottom Nav — konvensi iOS", "Contoh App": "App Store, Settings, Messages" },
+        { "Pola": "Hamburger Menu (Drawer)", "Kapan": "Banyak menu sekunder yang jarang diakses", "Contoh App": "Gmail, Google Maps (menu)" },
+        { "Pola": "Top App Bar + Back", "Kapan": "Navigasi hierarkis (drill-down)", "Contoh App": "Settings (masuk ke sub-menu)" }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Gestur Mobile — Konvensi yang Tidak Boleh Dilanggar",
+      "content": [
+        { "Gestur": "Swipe Kiri/Kanan", "Konvensi Universal": "Navigasi antar konten sejenis (foto, card)", "Jangan Gunakan Untuk": "Konfirmasi aksi destruktif tanpa indikator" },
+        { "Gestur": "Swipe to Delete", "Konvensi Universal": "Hapus item dari list — harus ada undo/confirm", "Jangan Gunakan Untuk": "Navigasi — akan membingungkan pengguna" },
+        { "Gestur": "Pull to Refresh", "Konvensi Universal": "Muat ulang data feed dari atas halaman", "Jangan Gunakan Untuk": "Halaman yang bukan feed/list" },
+        { "Gestur": "Long Press", "Konvensi Universal": "Masuk mode seleksi / tampilkan menu konteks", "Jangan Gunakan Untuk": "Aksi utama — harus bisa dicapai dengan satu tap" },
+        { "Gestur": "Pinch to Zoom", "Konvensi Universal": "Zoom gambar atau peta", "Jangan Gunakan Untuk": "Zoom teks body — gunakan font scaling OS" }
+      ]
+    },
+    {
+      "section": "progress",
+      "caption": "Karakteristik Desain & Interaksi",
+      "content": [
+        { "label": "Semua elemen interaktif minimal 44x44px", "percent": 100, "value": "Tidak Boleh Dilanggar" },
+        { "label": "Aksi utama di Thumb Zone (area bawah-tengah)", "percent": 90, "value": "Best Practice" },
+        { "label": "Bobot Penilaian Sesi 12", "percent": 5, "value": "5%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul11", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul13", "icon": "next" }
+      ]
+    }
+  ]
+}

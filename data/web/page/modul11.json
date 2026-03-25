@@ -1,0 +1,106 @@
+{
+  "page": "pertemuan_11_mobile_database_lanjutan",
+  "data": [
+    {
+      "section": "header",
+      "content": {
+        "nama": "Pertemuan 11: Mobile Database & Data Synchronization (Lanjutan)",
+        "tagline": "Dua perangkat mengedit data yang sama secara bersamaan — siapa yang menang? Ini bukan pertanyaan teknis, ini pertanyaan bisnis.",
+        "deskripsi": "Pendalaman teknis pengelolaan data kompleks, strategi sinkronisasi efisien, dan penanganan konflik data pada arsitektur Offline-First.\nConflict resolution adalah salah satu masalah tersulit dalam sistem terdistribusi.",
+        "cta": [
+          { "text": "Strategi Resolusi", "link": "#conflict-resolution", "icon": "lock" },
+          { "text": "Simulasi Kasus", "link": "#simulation", "icon": "code" }
+        ]
+      }
+    },
+
+    {
+      "section": "stats",
+      "caption": "Mengapa Conflict Resolution Sangat Sulit?",
+      "content": [
+        {
+          "nama": "Dua Kebenaran Sekaligus",
+          "isi": "User A offline di Jakarta mengedit nama task menjadi 'Laporan Q4'. User B di Surabaya mengeditnya menjadi 'Laporan Kuartal 4'. Keduanya valid secara lokal. Saat keduanya sync — mana yang benar?",
+          "icon": "alert/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Tidak Ada Jawaban Universal",
+          "isi": "Pilihan resolusi bergantung pada konteks bisnis. Untuk dokumen kolaboratif: gabungkan (merge). Untuk transaksi keuangan: tolak perubahan yang datang kemudian. Untuk chat: tampilkan semua.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Biaya Resolusi Manual",
+          "isi": "Meminta pengguna memilih versi yang benar adalah pengalaman yang buruk. Setiap kali pengguna harus menyelesaikan konflik manual, ada risiko mereka meninggalkan aplikasi.",
+          "icon": "check/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "table",
+      "caption": "Metode Resolusi Konflik — Pilih Berdasarkan Konteks",
+      "content": [
+        { "Metode": "Last Write Wins (LWW)", "Logika": "Data dengan timestamp terbaru selalu menang — data lama ditimpa otomatis", "Cocok Untuk": "Status, preferensi, data yang tidak perlu riwayat", "Risiko": "Perubahan yang dibuat lebih awal tapi sync belakangan bisa hilang" },
+        { "Metode": "First Write Wins", "Logika": "Data yang pertama sampai ke server yang disimpan — yang datang kemudian ditolak", "Cocok Untuk": "Reservasi tiket, booking kursi — satu slot untuk satu pengguna", "Risiko": "User yang sync terlambat frustrasi kehilangan perubahan" },
+        { "Metode": "Manual Reconciliation", "Logika": "Tunjukkan kedua versi kepada pengguna, biarkan mereka memilih atau menggabungkan", "Cocok Untuk": "Dokumen penting, kontrak, data yang tidak boleh hilang", "Risiko": "UX buruk, butuh UI khusus" },
+        { "Metode": "Semantic Merge", "Logika": "Sistem cerdas menggabungkan perubahan yang tidak bertabrakan, konflik manual hanya untuk bagian yang benar-benar bertentangan", "Cocok Untuk": "Google Docs, kode sumber (Git)", "Risiko": "Kompleks diimplementasikan" }
+      ]
+    },
+
+    {
+      "section": "code",
+      "caption": "Implementasi Sync Queue — Antrean Perubahan Lokal",
+      "lang": "js",
+      "colorPreset": "nord",
+      "lineNumbers": true,
+      "code": "// Pola Sync Queue: simpan semua operasi yang belum terkirim\nconst syncQueue = [];\n\n// Saat pengguna menambah/edit/hapus task (dalam kondisi offline)\nfunction addToSyncQueue(operation, data) {\n  const queueItem = {\n    id: Date.now(),\n    operation,  // 'CREATE', 'UPDATE', 'DELETE'\n    data,\n    timestamp: new Date().toISOString(),\n    retries: 0\n  };\n  syncQueue.push(queueItem);\n  localStorage.setItem('syncQueue', JSON.stringify(syncQueue));\n  console.log(`[Sync Queue] ${operation} ditambahkan. Queue: ${syncQueue.length}`);\n}\n\n// Proses sync saat koneksi tersedia\nasync function processSyncQueue() {\n  const queue = JSON.parse(localStorage.getItem('syncQueue') || '[]');\n  if (queue.length === 0) return;\n\n  for (const item of queue) {\n    try {\n      await sendToServer(item);          // Kirim ke server\n      removeFromQueue(item.id);          // Berhasil: hapus dari queue\n    } catch (err) {\n      item.retries++;\n      if (item.retries > 3) {\n        markAsFailed(item);              // Gagal 3x: tandai sebagai failed\n      }\n    }\n  }\n}\n\n// Monitor koneksi dan trigger sync otomatis\nwindow.addEventListener('online', () => {\n  console.log('[Network] Koneksi tersedia — memulai sinkronisasi...');\n  processSyncQueue();\n});\n\nwindow.addEventListener('offline', () => {\n  console.log('[Network] Offline — mode lokal aktif');\n  updateOnlineStatusUI(false);\n});"
+    },
+
+    {
+      "section": "stats",
+      "caption": "3 Strategi Sinkronisasi Modern",
+      "content": [
+        {
+          "nama": "Delta Sync",
+          "isi": "Hanya kirim data yang berubah sejak sync terakhir — bukan seluruh dataset. Gunakan timestamp atau version number sebagai penanda. Menghemat 80-95% bandwidth dibanding full sync.",
+          "icon": "setting/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Background Sync (Service Worker)",
+          "isi": "Browser API yang mengantri request gagal dan mencoba ulang saat koneksi kembali. Sempurna untuk situasi: pengguna submit form saat offline — data terkirim otomatis saat online.",
+          "icon": "search/32/var(--pColor)",
+          "url": "#"
+        },
+        {
+          "nama": "Vector Clocks / CRDTs",
+          "isi": "Teknik canggih yang digunakan aplikasi seperti Figma dan Notion untuk pengeditan kolaboratif real-time tanpa konflik. Di luar scope UAS tapi penting untuk karier sebagai senior engineer.",
+          "icon": "info/32/var(--pColor)",
+          "url": "#"
+        }
+      ]
+    },
+
+    {
+      "section": "progress",
+      "caption": "Kompleksitas & Keamanan Data",
+      "content": [
+        { "label": "Mampu implementasikan Sync Queue sederhana", "percent": 85, "value": "Kunci UAS" },
+        { "label": "Mampu pilih metode conflict resolution berdasarkan kasus", "percent": 80, "value": "Analisis" },
+        { "label": "Bobot Penilaian Sesi 11", "percent": 10, "value": "10%" }
+      ]
+    },
+
+    {
+      "section": "btn",
+      "btn": [
+        { "text": "Menu", "modal": "web/side/modules", "icon": "menu" },
+        { "text": "Kembali", "url": "web/page/modul10", "icon": "prev" },
+        { "text": "Lanjut", "url": "web/page/modul12", "icon": "next" }
+      ]
+    }
+  ]
+}
